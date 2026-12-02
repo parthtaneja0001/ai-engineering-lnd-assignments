@@ -1,0 +1,23 @@
+{
+  "name": "ai-interview-feedback-system",
+  "version": "1.0.0",
+  "description": "Assignment 02 - AI Interview Feedback System (LangChain + Gemini + Express)",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "acceptance": "node scripts/run-acceptance.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.5.1",
+    "@langchain/google": "^0.2.18",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "langchain": "^1.6.9"
+  }
+}

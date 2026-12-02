@@ -1,0 +1,25 @@
+{
+  "name": "ai-university-helpdesk-agent",
+  "version": "1.0.0",
+  "description": "Assignment 04 - AI University Helpdesk Agent (LangChain agent + custom Zod tool + Gemini + Express)",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "tool:demo": "node scripts/tool-demo.js",
+    "acceptance": "node scripts/run-acceptance.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.5.1",
+    "@langchain/google": "^0.2.18",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "langchain": "^1.6.9",
+    "zod": "^4.6.7"
+  }
+}
