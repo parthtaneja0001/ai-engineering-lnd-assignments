@@ -1,0 +1,3 @@
+[support] Gemini API key loaded: yes (value hidden). Model: gemini-3.5-flash-lite
+[support] Listening on http://localhost:3001
+[support] POST /support/reply

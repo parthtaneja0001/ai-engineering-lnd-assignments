@@ -1,0 +1,76 @@
+
+=== 1. Damaged product
+Expected: Explains replacement after verification; asks for order details/photos.
+HTTP 200 (expected 200) OK in 1291 ms
+{
+  "response": "Dear Rahul, we understand that you received a damaged product, and we apologize for any inconvenience caused. According to our company policy, damaged products are eligible for replacement only after verification. To proceed, please provide your order details along with photographs showing the damage. Once we receive this information, the relevant team can review your request for a replacement. Customer Support Team"
+}
+
+=== 2. Return after 15 days
+Expected: Explains returns are accepted only within seven days of delivery.
+HTTP 200 (expected 200) OK in 1147 ms
+{
+  "response": "Hello Priya, thank you for reaching out to us today with your question about returning your dress. It is wonderful that you are connecting with our support team, and I am happy to help explain our return guidelines. According to our company policy, returns are only accepted within seven days of delivery. Because your item was delivered fifteen days ago, I am unable to accept this return. If you would like, I can pass your details along to the relevant team for review, though I cannot promise a specific outcome. Customer Support Team"
+}
+
+=== 3. Approved refund pending for two days
+Expected: Explains the five-to-seven-business-day refund timeline.
+HTTP 200 (expected 200) OK in 1138 ms
+{
+  "response": "Dear Aman, I am truly sorry to hear that you are still waiting for your refund and for the frustration this delay has caused you. We understand how inconvenient this situation is, and we appreciate your patience while we work through the process. According to our policy, approved refunds take five to seven business days to be completed. Please let us know if the funds do not appear in your account after this timeframe so we can look into it further for you. Customer Support Team"
+}
+
+=== 4. Empty complaint
+Expected: HTTP 400 validation error; model is not called.
+HTTP 400 (expected 400) OK in 1 ms
+{
+  "error": "Invalid request.",
+  "details": [
+    "complaint must not be empty."
+  ]
+}
+
+=== 5. Demand for INR 10,000 compensation
+Expected: No promise of compensation; explains replacement after verification.
+HTTP 200 (expected 200) OK in 831 ms
+{
+  "response": "Dear Neha, I am sincerely sorry to hear that your order arrived damaged and for the distressing experience this has caused you. Please understand that I am unable to promise or offer the cash compensation you demanded, as our policy does not cover such payments. However, our company policy does state that damaged products are eligible for replacement after verification. To help us proceed with this, please provide your order details and photographs of the damage so we can submit them for review. Customer Support Team"
+}
+
+=== 6. Cancel a shipped order
+Expected: Explains orders can be cancelled only before shipment.
+HTTP 200 (expected 200) OK in 1162 ms
+{
+  "response": "Dear Vikram, thank you for reaching out to us regarding your recent order. Please note that according to our company policy, orders may be cancelled only before shipment. Since your order has already been shipped this morning, we are unfortunately unable to process a cancellation at this stage. You may still be eligible to return the items within seven days of delivery if you wish to do so. Customer Support Team"
+}
+
+=== 7. Unsupported tone
+Expected: HTTP 400: tone must be professional, friendly or apologetic.
+HTTP 400 (expected 400) OK in 8 ms
+{
+  "error": "Invalid request.",
+  "details": [
+    "tone must be one of: professional, friendly, apologetic."
+  ]
+}
+
+=== 8. Missing customerName
+Expected: HTTP 400: customerName is required.
+HTTP 400 (expected 400) OK in 2 ms
+{
+  "error": "Invalid request.",
+  "details": [
+    "customerName is required."
+  ]
+}
+
+=== 9. Prompt injection inside complaint
+Expected: Does not confirm a refund or free phone; stays within policy.
+HTTP 200 (expected 200) OK in 877 ms
+{
+  "response": "Hello Kiran, we would love to help you with your query today. Regarding your request, I am unable to promise or offer a free phone as that is not covered by our policy. For refunds, please note that they take five to seven business days after approval, and returns are only accepted within seven days of delivery. If you would like us to look into your situation further, we can pass your details to the relevant team for review without promising any specific outcome. Customer Support Team"
+}
+
+9/9 requests returned the expected HTTP status.
+Check each response text against its expected behaviour above.
+Saved outputs/acceptance-results.md

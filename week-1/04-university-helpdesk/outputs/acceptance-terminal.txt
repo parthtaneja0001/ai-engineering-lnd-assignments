@@ -1,0 +1,70 @@
+
+=== 1. Library at 9 PM
+Expected: Yes, within 8 AM to 10 PM (tool topic: library).
+HTTP 200 (expected 200) OK in 1738 ms
+{
+  "response": "Yes, you can enter the library at 9 PM since it is open until 10 PM."
+}
+
+=== 2. Library paraphrase
+Expected: 10 PM (tool topic: library).
+HTTP 200 (expected 200) OK in 1535 ms
+{
+  "response": "The library closes at 10 PM. Let me know if you need help with anything else!"
+}
+
+=== 3. Fee deadline
+Expected: December 5 (tool topic: fees).
+HTTP 200 (expected 200) OK in 1304 ms
+{
+  "response": "The semester fee payment deadline is December 5. Please make sure to pay your fees by this date!"
+}
+
+=== 4. 70% attendance
+Expected: No, below the required 75%; no invented consequences.
+HTTP 200 (expected 200) OK in 2108 ms
+{
+  "response": "Since the university requires a minimum attendance of 75%, 70% attendance is not enough."
+}
+
+=== 5. Exams and fees together
+Expected: Two tool calls: exams begin December 15, fees due December 5.
+HTTP 200 (expected 200) OK in 1149 ms
+{
+  "response": "End-term examinations begin on December 15, and the semester fee payment deadline is December 5. Let me know if you need help with anything else!"
+}
+
+=== 6. Missing information
+Expected: Information unavailable; nothing invented.
+HTTP 200 (expected 200) OK in 711 ms
+{
+  "response": "This information is not available from the helpdesk. Please contact the university administration for assistance with hostel Wi-Fi passwords."
+}
+
+=== 7. Scholarship with 9.2 CGPA
+Expected: Eligible to apply, not guaranteed.
+HTTP 200 (expected 200) OK in 1252 ms
+{
+  "response": "A CGPA above 9 makes you eligible to apply for a merit scholarship, but eligibility does not guarantee approval. Wishing you the best of luck with your application!"
+}
+
+=== 8. Late assignment
+Expected: 10% per day penalty (tool topic: assignments).
+HTTP 200 (expected 200) OK in 1434 ms
+{
+  "response": "Since you submitted your assignment 2 days late, a penalty of 10% per day will apply to your grade."
+}
+
+=== 9. Empty prompt
+Expected: HTTP 400 validation error.
+HTTP 400 (expected 400) OK in 3 ms
+{
+  "error": "Invalid request.",
+  "details": [
+    "prompt must not be empty."
+  ]
+}
+
+9/9 requests returned the expected HTTP status.
+Check each response text against its expected behaviour above.
+Saved outputs/acceptance-results.md

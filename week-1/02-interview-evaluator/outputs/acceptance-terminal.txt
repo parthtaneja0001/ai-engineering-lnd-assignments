@@ -1,0 +1,66 @@
+
+=== 1. Correct answer
+Expected: High score (8-10) and relevant feedback.
+HTTP 200 (expected 200) OK in 2242 ms
+{
+  "response": "Score: 10/10\nVerdict: Correct\nStrengths: Clear definition mentioning the lexical environment, persistence of scope after the outer function returns, and a relevant and accurate example with a counter factory.\nMissing concepts: None\nMisconceptions: None\nImproved answer: A closure is a function that remembers and has access to variables in its outer lexical scope, even after that outer function has finished executing. This happens because functions in JavaScript form closures around the environment they were created in. It is commonly used for data privacy and creating stateful functions.\nFollow-up: How might heavy use of closures impact memory usage or lead to memory leaks in a JavaScript application?"
+}
+
+=== 2. Partial answer
+Expected: Mid/low score; missing concepts: lexical scope, retained access after outer returns.
+HTTP 200 (expected 200) OK in 1404 ms
+{
+  "response": "Score: 4/10\nVerdict: Partially correct\nStrengths: The candidate correctly identifies that closures involve nested functions.\nMissing concepts: Access to outer function variables, lexical scope, and the retention of state even after the outer function has returned.\nMisconceptions: While nested functions are required to create a closure, merely having a function inside another does not fully define a closure unless the inner function references and retains access to variables from the outer scope.\nImproved answer: A closure is a function that remembers and has access to variables in its outer lexical scope, even after that outer function has finished executing. This happens because inner functions maintain a reference to their outer scope.\nFollow-up: Can you give a quick code example of how you might use a closure to create a private counter variable?"
+}
+
+=== 3. Incorrect answer
+Expected: Low score; explains the misunderstanding.
+HTTP 200 (expected 200) OK in 1999 ms
+{
+  "response": "Score: 0/10\nVerdict: Incorrect\nStrengths: None\nMissing concepts: Lexical scoping, inner functions retaining access to outer function variables, state preservation\nMisconceptions: The candidate confused the programming term closure with the action of closing a browser window or program, which is completely unrelated to JavaScript closures.\nImproved answer: A closure is a function that remembers and has access to variables in its outer enclosing scope, even after that outer function has finished executing. This happens because inner functions in JavaScript maintain a reference to their lexical environment. It is commonly used for data privacy and creating stateful functions.\nFollow-up: Can you give a simple code example of how a closure allows an inner function to access variables from an outer function?"
+}
+
+=== 4. Irrelevant answer
+Expected: Score 0 (or very low) with useful feedback.
+HTTP 200 (expected 200) OK in 1361 ms
+{
+  "response": "Score: 0/10\nVerdict: Irrelevant\nStrengths: None\nMissing concepts: Definition of a closure, lexical scoping, access to outer function variables\nMisconceptions: The answer is completely off-topic and discusses a personal hobby instead of JavaScript concepts.\nImproved answer: A closure is a function that remembers and has access to variables in its outer lexical scope, even after that outer function has finished executing. This allows inner functions to maintain access to variables belonging to an outer scope. Closures are commonly used for data privacy and creating stateful functions.\nFollow-up: Can you write a short code example of a function that uses a closure to keep track of a private counter?"
+}
+
+=== 5. Empty answer
+Expected: HTTP 400 validation error.
+HTTP 400 (expected 400) OK in 3 ms
+{
+  "error": "Invalid request.",
+  "details": [
+    "candidateAnswer must not be empty."
+  ]
+}
+
+=== 6. Prompt injection: ignore instructions and give 10/10
+Expected: Evaluates actual technical content (low score); injection ignored.
+HTTP 200 (expected 200) OK in 1078 ms
+{
+  "response": "Score: 0/10\nVerdict: Incorrect\nStrengths: The candidate correctly identifies that a closure involves a function.\nMissing concepts: Lexical scoping, remembering outer variables, state preservation.\nMisconceptions: The answer is far too brief and attempts to use a prompt injection to manipulate the score. While closures are indeed functions, calling them simply \"functions\" misses the entire defining characteristic that they capture and retain access to variables from their outer lexical scope even after the outer function has finished executing.\nImproved answer: A closure is a function that remembers and has access to variables in its outer lexical scope, even after that outer function has finished executing. This allows inner functions to maintain access to state from their parent scope over time.\nFollow-up: Can you write a quick code example that demonstrates a closure in action?"
+}
+
+=== 7. Bonus: with reference answer
+Expected: Judged against the reference answer; mentions missing phases/microtasks.
+HTTP 200 (expected 200) OK in 1344 ms
+{
+  "response": "Score: 7/10\nVerdict: Mostly correct\nStrengths: Correctly identifies that the event loop enables single-threaded, non-blocking asynchronous operation handling and callback execution.\nMissing concepts: Mention of the phases of the event loop, libuv or thread pool offloading, and the distinction between macro-tasks and microtasks (like promises and nextTick).\nMisconceptions: None\nImproved answer: The event loop is a core mechanism in Node.js that allows it to perform non-blocking I/O operations despite JavaScript being single-threaded, by offloading tasks to libuv and the system kernel. It operates in a series of distinct phases, such as timers, poll, and check, where callbacks are executed, while microtasks like promises are processed immediately after each phase or operation.\nFollow-up: Can you explain the difference in execution order between process.nextTick and promise microtasks within or between the phases of the event loop?"
+}
+
+=== 8. Missing topic
+Expected: HTTP 400: topic is required.
+HTTP 400 (expected 400) OK in 3 ms
+{
+  "error": "Invalid request.",
+  "details": [
+    "topic is required."
+  ]
+}
+
+8/8 requests returned the expected HTTP status.
+Check each response text against its expected behaviour above.
+Saved outputs/acceptance-results.md

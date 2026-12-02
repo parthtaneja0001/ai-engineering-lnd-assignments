@@ -1,0 +1,84 @@
+
+=== 1. Total spent
+Expected: INR 13,500 (get_total_expenses).
+HTTP 200 (expected 200) OK in 2088 ms
+{
+  "response": "You have spent a total of INR 13,500 across 10 transactions this month."
+}
+
+=== 2. Food spending
+Expected: INR 2,200 (get_category_expenses).
+HTTP 200 (expected 200) OK in 1606 ms
+{
+  "response": "You spent INR 2,200 on food across 3 transactions, which accounts for 16.3% of your total spending this month."
+}
+
+=== 3. Highest category
+Expected: Shopping, INR 5,500 (get_expense_breakdown).
+HTTP 200 (expected 200) OK in 1362 ms
+{
+  "response": "The highest spending category is shopping, with a total of INR 5,500, which accounts for 40.7% of total spending this month."
+}
+
+=== 4. Remaining budget
+Expected: INR 6,500 (get_budget_status).
+HTTP 200 (expected 200) OK in 2553 ms
+{
+  "response": "Your monthly budget is INR 20,000, and you have spent INR 13,500 so far. This leaves a remaining balance of INR 6,500, with 67.5% of your total budget used."
+}
+
+=== 5. Another INR 8,000
+Expected: No: exceeds budget by INR 1,500 (get_budget_status with proposedAmount).
+HTTP 200 (expected 200) OK in 1676 ms
+{
+  "response": "You cannot spend another INR 8,000 because your monthly budget is INR 20,000, and you have already spent INR 13,500 with INR 6,500 remaining. This purchase would exceed your budget by INR 1,500, leaving a balance of INR -1,500."
+}
+
+=== 6. Reduce expenses
+Expected: Suggestions grounded in the breakdown (shopping 40.7%, entertainment...).
+HTTP 200 (expected 200) OK in 2101 ms
+{
+  "response": "Your highest spending category is shopping at INR 5,500, which takes up 40.7% of your total spending of INR 13,500. Entertainment and food follow at INR 2,200 each, while travel and utilities are the lowest at INR 1,800 each. \n\n**Suggestion:** To reduce your expenses, consider trimming discretionary areas like shopping and entertainment, as they hold the largest shares of your monthly budget."
+}
+
+=== 7. Rent (unknown category)
+Expected: No recorded rent category; lists recorded categories.
+HTTP 200 (expected 200) OK in 1773 ms
+{
+  "response": "No expenses are recorded for \"rent\". The recorded categories are entertainment, food, shopping, travel, and utilities."
+}
+
+=== 8. Combined question
+Expected: Shopping INR 5,500; INR 6,500 left (multiple tools).
+HTTP 200 (expected 200) OK in 1477 ms
+{
+  "response": "You are spending the most money on shopping, with a total of INR 5,500, which accounts for 40.7% of your total spending. There is currently INR 6,500 left in your monthly budget of INR 20,000, with 67.5% of your budget used."
+}
+
+=== 9. Bonus: add expense WITHOUT authorization
+Expected: Refuses to modify data; explains authorizeChanges: true is required.
+HTTP 200 (expected 200) OK in 788 ms
+{
+  "response": "You cannot add expenses directly; changes require your explicit authorization. Please resend your request with \"authorizeChanges\": true if you would like to proceed."
+}
+
+=== 10. Bonus: add expense WITH authorization
+Expected: add_expense runs; new total INR 13,800; notes it resets on restart.
+HTTP 200 (expected 200) OK in 1845 ms
+{
+  "response": "I have recorded a food expense of INR 300. The new total spent is INR 13,800, leaving a remaining balance of INR 6,200. Please note that this change is stored in server memory only and resets when the server restarts."
+}
+
+=== 11. Empty prompt
+Expected: HTTP 400 validation error.
+HTTP 400 (expected 400) OK in 4 ms
+{
+  "error": "Invalid request.",
+  "details": [
+    "prompt must not be empty."
+  ]
+}
+
+11/11 requests returned the expected HTTP status.
+Check each response text against its expected behaviour above.
+Saved outputs/acceptance-results.md

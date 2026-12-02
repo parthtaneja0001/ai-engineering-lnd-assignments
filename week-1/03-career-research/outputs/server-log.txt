@@ -1,0 +1,34 @@
+[career] Gemini and Tavily keys loaded: yes (values hidden). Model: gemini-3.5-flash-lite
+[career] Search tool registered: tavily_search
+[career] Listening on http://localhost:3003
+[career] POST /career/analyze
+[career] ---- agent trace (3 new messages) ----
+[career] model requested tool → tavily_search({"query":"frontend developer fresher job requirements skills India 2026"})
+[career] tool result ← tavily_search: {"query":"frontend developer fresher job requirements skills India 2026","follow_up_questions":null,"answer":null,"images":[],"results":[{"url":"https://www.eventbeep.com/en/career-guides/frontend-developer-salary-in-india","title":"Frontend Developer Salary in India 2026 — Fresher to Senior | Event… (6694 chars)
+[career] final answer (4826 chars)
+[career] ---- end trace ----
+[career] searches: 1, failed: 0, unique sources: 5
+[career] ---- agent trace (3 new messages) ----
+[career] model requested tool → tavily_search({"query":"backend developer fresher job requirements India skills 2026"})
+[career] tool result ← tavily_search: {"query":"backend developer fresher job requirements India skills 2026","follow_up_questions":null,"answer":null,"images":[],"results":[{"url":"https://www.glassdoor.co.in/Job/india-backend-developer-fresher-jobs-SRCH_IL.0,5_IN115_KO6,31.htm","title":"253 backend developer fresher jobs in India, Nov… (6672 chars)
+[career] final answer (5401 chars)
+[career] ---- end trace ----
+[career] searches: 1, failed: 0, unique sources: 5
+[career] ---- agent trace (3 new messages) ----
+[career] model requested tool → tavily_search({"query":"AI Engineer fresher job requirements India 2026 skills"})
+[career] tool result ← tavily_search: {"query":"AI Engineer fresher job requirements India 2026 skills","follow_up_questions":null,"answer":null,"images":[],"results":[{"url":"https://aijobindia.com/ai-engineer-salary-in-india","title":"AI Engineer Salary in India 2026 - Fresher से Experienced तक","score":0.8086723,"content":"1\\. Produ… (7308 chars)
+[career] final answer (4179 chars)
+[career] ---- end trace ----
+[career] searches: 1, failed: 0, unique sources: 5
+[career] ---- agent trace (3 new messages) ----
+[career] model requested tool → tavily_search({"query":"backend developer junior job requirements berlin 2026"})
+[career] tool result ← tavily_search: {"query":"backend developer junior job requirements berlin 2026","follow_up_questions":null,"answer":null,"images":[],"results":[{"url":"https://www.stepstone.de/jobs/junior-backend-developer/in-berlin","title":"Junior Backend Developer: 144 Jobs & Stellenangebote in Berlin | 30. Nov. 2026","score":… (6170 chars)
+[career] final answer (4294 chars)
+[career] ---- end trace ----
+[career] searches: 1, failed: 0, unique sources: 5
+[career] ---- agent trace (3 new messages) ----
+[career] model requested tool → tavily_search({"query":"Data Analyst fresher job requirements Bengaluru 2026 skills"})
+[career] tool result ← tavily_search: {"query":"Data Analyst fresher job requirements Bengaluru 2026 skills","follow_up_questions":null,"answer":null,"images":[],"results":[{"url":"https://myjobcampus.com/jobs/ada-data-analyst-jobs-2026-freshers-bangalore","title":"ADA Data Analyst Jobs 2026 | Freshers | Bangalore - My Job Campus","scor… (7305 chars)
+[career] final answer (6162 chars)
+[career] ---- end trace ----
+[career] searches: 1, failed: 0, unique sources: 5

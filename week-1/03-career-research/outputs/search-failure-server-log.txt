@@ -1,0 +1,54 @@
+[career] Gemini and Tavily keys loaded: yes (values hidden). Model: gemini-3.5-flash-lite
+[career] Search tool registered: tavily_search
+[career] Listening on http://localhost:3003
+[career] POST /career/analyze
+Response {
+  status: 401,
+  statusText: 'Unauthorized',
+  headers: Headers {
+    'content-type': 'application/json',
+    'content-length': '87',
+    connection: 'keep-alive',
+    date: 'Wed, 02 Dec 2026 09:51:36 GMT',
+    'x-cache': 'Error from cloudfront',
+    via: '1.1 e58b33923bc9f972885e37e2a7494eea.cloudfront.net (CloudFront)',
+    'x-amz-cf-pop': 'BLR50-P1',
+    'alt-svc': 'h3=":443"; ma=86400',
+    'x-amz-cf-id': 'HYYom30DMQCX4ZrfZkKxBkYxyvGqGyfvuq-rK8CedfAp3gXthkM0iw=='
+  },
+  body: ReadableStream { locked: false, state: 'readable', supportsBYOB: true },
+  bodyUsed: false,
+  ok: false,
+  redirected: false,
+  type: 'basic',
+  url: 'https://api.tavily.com/search'
+}
+Response {
+  status: 401,
+  statusText: 'Unauthorized',
+  headers: Headers {
+    'content-type': 'application/json',
+    'content-length': '87',
+    connection: 'keep-alive',
+    date: 'Wed, 02 Dec 2026 09:51:36 GMT',
+    'x-cache': 'Error from cloudfront',
+    via: '1.1 e58b33923bc9f972885e37e2a7494eea.cloudfront.net (CloudFront)',
+    'x-amz-cf-pop': 'BLR50-P1',
+    'alt-svc': 'h3=":443"; ma=86400',
+    'x-amz-cf-id': 'O3XFfXYRoFxnh7JXOij4hku3gbY0ZQVzPMLhYuIypbeeLYyZzBmVew=='
+  },
+  body: ReadableStream { locked: false, state: 'readable', supportsBYOB: true },
+  bodyUsed: false,
+  ok: false,
+  redirected: false,
+  type: 'basic',
+  url: 'https://api.tavily.com/search'
+}
+[career] ---- agent trace (5 new messages) ----
+[career] model requested tool → tavily_search({"query":"backend developer fresher job requirements India 2026 skills"})
+[career] tool result ← tavily_search: {"error":"Error 401: Unauthorized: missing or invalid API key."}
+[career] model requested tool → tavily_search({"query":"backend developer fresher skills India 2025 2026"})
+[career] tool result ← tavily_search: {"error":"Error 401: Unauthorized: missing or invalid API key."}
+[career] final answer (2992 chars)
+[career] ---- end trace ----
+[career] searches: 2, failed: 2, unique sources: 0

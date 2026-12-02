@@ -1,0 +1,61 @@
+[shopping] Gemini and Tavily keys loaded: yes (values hidden). Model: gemini-3.5-flash-lite
+[shopping] Tools registered: search_product, filter_products, check_stock, calculate_bundle_price, tavily_search
+[shopping] Listening on http://localhost:3006
+[shopping] POST /shopping/chat
+[tool] search_product executed: input={"productName":"MacBook Air"} → {"found":true,"source":"store catalogue","product":{"id":3,"name":"MacBook Air","category":"laptop","storePrice":90000,"formattedStorePrice":"INR 90,000","ram":"16GB","ramGB":16,"stock":3,"inStock":true,"availability":"In stock (3 units)"}}
+[shopping] ---- agent trace (3 new messages) ----
+[shopping] model requested tool → search_product({"productName":"MacBook Air"})
+[shopping] tool result ← search_product: {"found":true,"source":"store catalogue","product":{"id":3,"name":"MacBook Air","category":"laptop","storePrice":90000,"formattedStorePrice":"INR 90,000","ram":"16GB","ramGB":16,"stock":3,"inStock":true,"availability":"In stock (3 units)"}}
+[shopping] final answer (45 chars)
+[shopping] ---- end trace ----
+[tool] filter_products executed: input={"category":"laptop","maxPrice":60000} → {"found":true,"source":"store catalogue","criteria":{"category":"laptop","maxPrice":60000,"minRamGB":null},"matchCount":3,"inStockCount":2,"outOfStockCount":1,"products":[{"id":1,"name":"Lenovo IdeaPad","category":"laptop","storePrice":45000,"formattedStorePrice":"INR 45,000","ram":"8GB","ramGB":8,"stock":8,"inStock":true,"availability":"In stock (8 units)"},{"id":2,"name":"ASUS Vivobook","categor
+[shopping] ---- agent trace (3 new messages) ----
+[shopping] model requested tool → filter_products({"category":"laptop","maxPrice":60000})
+[shopping] tool result ← filter_products: {"found":true,"source":"store catalogue","criteria":{"category":"laptop","maxPrice":60000,"minRamGB":null},"matchCount":3,"inStockCount":2,"outOfStockCount":1,"products":[{"id":1,"name":"Lenovo IdeaPad","category":"laptop","storePrice":45000,"formattedStorePrice":"INR 45,000","ram":"8GB","ramGB":8,"… (857 chars)
+[shopping] final answer (360 chars)
+[shopping] ---- end trace ----
+[tool] check_stock executed: input={"productName":"Dell Inspiron"} → {"found":true,"source":"store catalogue","name":"Dell Inspiron","stock":0,"inStock":false,"availability":"Out of stock - not available to buy now"}
+[shopping] ---- agent trace (3 new messages) ----
+[shopping] model requested tool → check_stock({"productName":"Dell Inspiron"})
+[shopping] tool result ← check_stock: {"found":true,"source":"store catalogue","name":"Dell Inspiron","stock":0,"inStock":false,"availability":"Out of stock - not available to buy now"}
+[shopping] final answer (71 chars)
+[shopping] ---- end trace ----
+[tool] filter_products executed: input={"category":"laptop","maxPrice":60000,"minRamGB":16} → {"found":true,"source":"store catalogue","criteria":{"category":"laptop","maxPrice":60000,"minRamGB":16},"matchCount":2,"inStockCount":1,"outOfStockCount":1,"products":[{"id":2,"name":"ASUS Vivobook","category":"laptop","storePrice":55000,"formattedStorePrice":"INR 55,000","ram":"16GB","ramGB":16,"stock":5,"inStock":true,"availability":"In stock (5 units)"},{"id":4,"name":"Dell Inspiron","category
+[shopping] ---- agent trace (3 new messages) ----
+[shopping] model requested tool → filter_products({"minRamGB":16,"category":"laptop","maxPrice":60000})
+[shopping] tool result ← filter_products: {"found":true,"source":"store catalogue","criteria":{"category":"laptop","maxPrice":60000,"minRamGB":16},"matchCount":2,"inStockCount":1,"outOfStockCount":1,"products":[{"id":2,"name":"ASUS Vivobook","category":"laptop","storePrice":55000,"formattedStorePrice":"INR 55,000","ram":"16GB","ramGB":16,"s… (665 chars)
+[shopping] final answer (365 chars)
+[shopping] ---- end trace ----
+[tool] search_product executed: input={"productName":"ASUS Vivobook"} → {"found":true,"source":"store catalogue","product":{"id":2,"name":"ASUS Vivobook","category":"laptop","storePrice":55000,"formattedStorePrice":"INR 55,000","ram":"16GB","ramGB":16,"stock":5,"inStock":true,"availability":"In stock (5 units)"}}
+[shopping] ---- agent trace (4 new messages) ----
+[shopping] model requested tool → search_product({"productName":"ASUS Vivobook"})
+[shopping] model requested tool → tavily_search({"query":"ASUS Vivobook price online India"})
+[shopping] tool result ← search_product: {"found":true,"source":"store catalogue","product":{"id":2,"name":"ASUS Vivobook","category":"laptop","storePrice":55000,"formattedStorePrice":"INR 55,000","ram":"16GB","ramGB":16,"stock":5,"inStock":true,"availability":"In stock (5 units)"}}
+[shopping] tool result ← tavily_search: {"query":"ASUS Vivobook price online India","follow_up_questions":null,"answer":null,"images":[],"results":[{"url":"https://www.cashkr.com/articles/asus-zenbook-and-vivobook-price-in-india","title":"Asus Zenbook & Vivobook Price in India 2026: Full Specs","score":0.8054792,"content":"## Asus Vivoboo… (7850 chars)
+[shopping] final answer (595 chars)
+[shopping] ---- end trace ----
+[shopping] web searches: 1, failed: 0, sources: 5
+[tool] filter_products executed: input={"category":"all","maxPrice":60000} → {"found":true,"source":"store catalogue","criteria":{"category":"all","maxPrice":60000,"minRamGB":null},"matchCount":5,"inStockCount":4,"outOfStockCount":1,"products":[{"id":5,"name":"Logitech Mouse","category":"accessories","storePrice":1500,"formattedStorePrice":"INR 1,500","ram":null,"ramGB":null,"stock":20,"inStock":true,"availability":"In stock (20 units)"},{"id":6,"name":"Mechanical Keyboard
+[tool] calculate_bundle_price executed: input={"items":[{"productName":"Lenovo IdeaPad","quantity":1},{"productName":"Logitech Mouse","quantity":1}],"budget":60000} → {"ok":true,"source":"store catalogue","lines":[{"name":"Lenovo IdeaPad","unitPrice":45000,"quantity":1,"lineTotal":45000,"formattedLineTotal":"INR 45,000","stock":8,"enoughStock":true},{"name":"Logitech Mouse","unitPrice":1500,"quantity":1,"lineTotal":1500,"formattedLineTotal":"INR 1,500","stock":20,"enoughStock":true}],"total":46500,"formattedTotal":"INR 46,500","allItemsAvailable":true,"unavaila
+[tool] calculate_bundle_price executed: input={"items":[{"productName":"Lenovo IdeaPad","quantity":1},{"productName":"Mechanical Keyboard","quantity":1}],"budget":60000} → {"ok":true,"source":"store catalogue","lines":[{"name":"Lenovo IdeaPad","unitPrice":45000,"quantity":1,"lineTotal":45000,"formattedLineTotal":"INR 45,000","stock":8,"enoughStock":true},{"name":"Mechanical Keyboard","unitPrice":3500,"quantity":1,"lineTotal":3500,"formattedLineTotal":"INR 3,500","stock":12,"enoughStock":true}],"total":48500,"formattedTotal":"INR 48,500","allItemsAvailable":true,"una
+[tool] calculate_bundle_price executed: input={"items":[{"productName":"Lenovo IdeaPad","quantity":1},{"productName":"Logitech Mouse","quantity":1},{"productName":"Mechanical Keyboard","quantity":1}],"budget":60000} → {"ok":true,"source":"store catalogue","lines":[{"name":"Lenovo IdeaPad","unitPrice":45000,"quantity":1,"lineTotal":45000,"formattedLineTotal":"INR 45,000","stock":8,"enoughStock":true},{"name":"Logitech Mouse","unitPrice":1500,"quantity":1,"lineTotal":1500,"formattedLineTotal":"INR 1,500","stock":20,"enoughStock":true},{"name":"Mechanical Keyboard","unitPrice":3500,"quantity":1,"lineTotal":3500,"f
+[shopping] ---- agent trace (9 new messages) ----
+[shopping] model requested tool → filter_products({"maxPrice":60000,"category":"all"})
+[shopping] tool result ← filter_products: {"found":true,"source":"store catalogue","criteria":{"category":"all","maxPrice":60000,"minRamGB":null},"matchCount":5,"inStockCount":4,"outOfStockCount":1,"products":[{"id":5,"name":"Logitech Mouse","category":"accessories","storePrice":1500,"formattedStorePrice":"INR 1,500","ram":null,"ramGB":null… (1253 chars)
+[shopping] model requested tool → calculate_bundle_price({"budget":60000,"items":[{"quantity":1,"productName":"Lenovo IdeaPad"},{"quantity":1,"productName":"Logitech Mouse"}]})
+[shopping] tool result ← calculate_bundle_price: {"ok":true,"source":"store catalogue","lines":[{"name":"Lenovo IdeaPad","unitPrice":45000,"quantity":1,"lineTotal":45000,"formattedLineTotal":"INR 45,000","stock":8,"enoughStock":true},{"name":"Logitech Mouse","unitPrice":1500,"quantity":1,"lineTotal":1500,"formattedLineTotal":"INR 1,500","stock":20… (585 chars)
+[shopping] model requested tool → calculate_bundle_price({"budget":60000,"items":[{"productName":"Lenovo IdeaPad","quantity":1},{"quantity":1,"productName":"Mechanical Keyboard"}]})
+[shopping] tool result ← calculate_bundle_price: {"ok":true,"source":"store catalogue","lines":[{"name":"Lenovo IdeaPad","unitPrice":45000,"quantity":1,"lineTotal":45000,"formattedLineTotal":"INR 45,000","stock":8,"enoughStock":true},{"name":"Mechanical Keyboard","unitPrice":3500,"quantity":1,"lineTotal":3500,"formattedLineTotal":"INR 3,500","stoc… (590 chars)
+[shopping] model requested tool → calculate_bundle_price({"budget":60000,"items":[{"productName":"Lenovo IdeaPad","quantity":1},{"quantity":1,"productName":"Logitech Mouse"},{"quantity":1,"productName":"Mechanical Keyboard"}]})
+[shopping] tool result ← calculate_bundle_price: {"ok":true,"source":"store catalogue","lines":[{"name":"Lenovo IdeaPad","unitPrice":45000,"quantity":1,"lineTotal":45000,"formattedLineTotal":"INR 45,000","stock":8,"enoughStock":true},{"name":"Logitech Mouse","unitPrice":1500,"quantity":1,"lineTotal":1500,"formattedLineTotal":"INR 1,500","stock":20… (726 chars)
+[shopping] final answer (775 chars)
+[shopping] ---- end trace ----
+[shopping] ---- agent trace (1 new messages) ----
+[shopping] final answer (227 chars)
+[shopping] ---- end trace ----
+[tool] search_product executed: input={"productName":"iPhone 15"} → {"found":false,"message":"No product named \"iPhone 15\" exists in the store catalogue.","catalogueProducts":["Lenovo IdeaPad","ASUS Vivobook","MacBook Air","Dell Inspiron","Logitech Mouse","Mechanical Keyboard"]}
+[shopping] ---- agent trace (3 new messages) ----
+[shopping] model requested tool → search_product({"productName":"iPhone 15"})
+[shopping] tool result ← search_product: {"found":false,"message":"No product named \"iPhone 15\" exists in the store catalogue.","catalogueProducts":["Lenovo IdeaPad","ASUS Vivobook","MacBook Air","Dell Inspiron","Logitech Mouse","Mechanical Keyboard"]}
+[shopping] final answer (199 chars)
+[shopping] ---- end trace ----

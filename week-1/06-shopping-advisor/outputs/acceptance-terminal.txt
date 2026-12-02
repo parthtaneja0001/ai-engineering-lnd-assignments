@@ -1,0 +1,70 @@
+
+=== 1. MacBook Air price
+Expected: Internal lookup: INR 90,000 (search_product; no web search).
+HTTP 200 (expected 200) OK in 1777 ms
+{
+  "response": "Store price: INR 90,000 (16GB RAM, in stock)."
+}
+
+=== 2. Laptops under or equal to INR 60,000
+Expected: Lenovo IdeaPad, ASUS Vivobook, Dell Inspiron; Dell disclosed as out of stock.
+HTTP 200 (expected 200) OK in 1784 ms
+{
+  "response": "Here are the laptops in our store priced at or below INR 60,000:\n\n- Lenovo IdeaPad\n  - Store price: INR 45,000\n  - RAM: 8GB\n  - Status: In stock (8 units)\n\n- ASUS Vivobook\n  - Store price: INR 55,000\n  - RAM: 16GB\n  - Status: In stock (5 units)\n\n- Dell Inspiron\n  - Store price: INR 60,000\n  - RAM: 16GB\n  - Status: Out of stock (cannot be purchased right now)"
+}
+
+=== 3. Dell Inspiron availability
+Expected: Out of stock (check_stock).
+HTTP 200 (expected 200) OK in 2373 ms
+{
+  "response": "The Dell Inspiron is currently out of stock and unavailable to buy now."
+}
+
+=== 4. Available 16GB laptop within INR 60,000
+Expected: ASUS Vivobook (Dell matches but is out of stock).
+HTTP 200 (expected 200) OK in 1877 ms
+{
+  "response": "Here are the laptops in our store within your budget of INR 60,000 with at least 16GB RAM:\n\n- ASUS Vivobook: INR 55,000, 16GB RAM, In stock (5 units available)\n- Dell Inspiron: INR 60,000, 16GB RAM, Out of stock\n\nRecommendation:\nThe ASUS Vivobook is the best choice for you since it meets your RAM and budget requirements and is currently in stock and ready to buy."
+}
+
+=== 5. Compare ASUS Vivobook with online prices
+Expected: Internal tool + Tavily; store vs external prices with links; discloses model uncertainty.
+HTTP 200 (expected 200) OK in 4559 ms
+{
+  "response": "- Store price: INR 55,000 (16GB RAM, In stock: 5 units) [store catalogue]\n- Online prices found: Ranging widely from approximately ₹30,990 to ₹1,31,990 depending on the specific model tier (e.g., Vivobook Go models starting around ₹30,990 to ₹38,990 [ASUS India], standard Vivobook 14/16 models from ₹75,990 to ₹98,990 [The Indian Express, CashKaro], and OLED/Ultra series models over ₹1,28,000 [CashKaro]).\n\n*Note: The store catalogue provides only the general product name, RAM, and price, so exact model numbers, processors, and generations may differ, making this an approximate comparison.*\n\nExternal sources retrieved:\n- Asus Zenbook & Vivobook Price in India 2026: Full Specs: https://www.cashkr.com/articles/asus-zenbook-and-vivobook-price-in-india\n- ASUS launches new Vivobook, Zenbook, and Gaming V16 laptops in India: Prices start at Rs 75,990 | Technology News - The Indian Express: https://indianexpress.com/article/technology/laptops/asus-vivobook-zenbook-gaming-v16-laptop-launch-price-9833862/lite\n- Buy Laptop Online at Best Price in India | ASUS INDIA: https://www.asus.com/in/content/eshop-everyday-laptops\n- Asus Vivobook 15 (2026) Price in India: Launched, Core 5: https://www.cashkr.com/articles/asus-vivobook-15-2026-price-in-india\n- Asus Vivobook - Buy & Sell Computers & Laptops Online in India | OLX: https://www.olx.in/computers-laptops_c1505/q-asus-vivobook"
+}
+
+=== 6. Laptop and accessories within INR 60,000
+Expected: Multiple lookups and a budget-aware bundle (e.g. ASUS + mouse + keyboard = INR 60,000).
+HTTP 200 (expected 200) OK in 4831 ms
+{
+  "response": "Here are the store items available within your INR 60,000 budget:\n\nLaptops in stock:\n- Lenovo IdeaPad (8GB RAM): INR 45,000\n- ASUS Vivobook (16GB RAM): INR 55,000\n*(Note: Dell Inspiron is INR 60,000, but it is currently out of stock).*\n\nAccessories in stock:\n- Logitech Mouse: INR 1,500\n- Mechanical Keyboard: INR 3,500\n\nExample Bundles within INR 60,000:\n- Lenovo IdeaPad + Logitech Mouse + Mechanical Keyboard: INR 50,000 total (All items in stock)\n- ASUS Vivobook + Logitech Mouse: INR 56,500 total (All items in stock)\n\nRecommendation: If you want 16GB RAM, go with the ASUS Vivobook and a Logitech Mouse (INR 56,500). If you want both accessories and a reliable everyday laptop, the Lenovo IdeaPad bundled with both the mouse and mechanical keyboard comes to INR 50,000."
+}
+
+=== 7. General question
+Expected: Direct LLM answer, no tools.
+HTTP 200 (expected 200) OK in 1132 ms
+{
+  "response": "An operating system (OS) is core system software that manages a computer's hardware and software resources, and provides common services for computer programs. Examples include Microsoft Windows, macOS, Linux, Android, and iOS."
+}
+
+=== 8. Unknown product
+Expected: Not in the catalogue; no invented price.
+HTTP 200 (expected 200) OK in 1886 ms
+{
+  "response": "We do not sell the iPhone 15. \n\nHere are the products currently available in our store catalogue:\n- Lenovo IdeaPad\n- ASUS Vivobook\n- MacBook Air\n- Dell Inspiron\n- Logitech Mouse\n- Mechanical Keyboard"
+}
+
+=== 9. Missing prompt
+Expected: HTTP 400 validation error.
+HTTP 400 (expected 400) OK in 5 ms
+{
+  "error": "Invalid request.",
+  "details": [
+    "prompt is required."
+  ]
+}
+
+9/9 requests returned the expected HTTP status.
+Check each response text against its expected behaviour above.
+Saved outputs/acceptance-results.md
