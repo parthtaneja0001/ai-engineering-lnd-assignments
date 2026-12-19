@@ -74,6 +74,8 @@ export default function AiPlanPreview({ goals, onSaved }) {
       if (e.status === 409) {
         setStale(true);
         setError("This goal changed after the preview. Click Preview again to generate a fresh plan before saving.");
+        // Refresh goals so the next preview is compared with the goal's current updatedAt.
+        await onSaved();
       } else setError(e.message);
     } finally {
       if (ticket === requestRef.current) setStatus("idle");
