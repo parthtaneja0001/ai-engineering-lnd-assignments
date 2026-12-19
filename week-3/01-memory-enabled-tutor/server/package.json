@@ -1,0 +1,26 @@
+{
+  "name": "w3-01-memory-enabled-tutor-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Week 3 / Assignment 01 - Memory-enabled coding tutor (stateless -> array -> Map)",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "start:stateless": "MEMORY_MODE=stateless node index.js",
+    "start:array": "MEMORY_MODE=array node index.js",
+    "start:map": "MEMORY_MODE=map node index.js",
+    "dev": "node --watch index.js",
+    "test": "node --test \"test/**/*.test.js\"",
+    "acceptance": "node scripts/run-acceptance.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.5.1",
+    "@langchain/google": "^0.2.18",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0"
+  }
+}

@@ -1,0 +1,271 @@
+===== suite 'main' (FAULT_INJECTION=true) =====
+
+=== 1. Fresh ID A, first successful turn
+POST /api/tutor/chat
+Expected: 200; MongoDB now has 1 conversation and 2 messages for A.
+Observed: HTTP 200; history 0; DB A: 1 conv/2 msg OK (1614 ms)
+{
+  "conversationId": "e4e35a9c-94d3-4bcd-8814-8fd8b45b180d",
+  "response": "Welcome! Closures are one of those \"aha!\" moments in JavaScript that unlock a lot of power. \n\nIn plain language, a **closure** is a function that \"remembers\" the variables outside of it, even after the outer function has finished running. Think of it like a backpack the function carries around with it, filled with any variables it had access to when it was created.\n\nHere is a quick, runnable example in JavaScript:\n\n```javascript\nfunction createCounter() {\n  let count = 0; // This is in the outer function\n\n  return function() {\n    count++; // The inner function remembers 'count'\n    console.log(count);\n  };\n}\n\nconst myCounter = createCounter();\nmyCounter(); // Output: 1\nmyCounter(); // Output: 2\n```\n\nEven though `createCounter` finished running, the inner function keeps access to `count`. That's a closure in action! \n\nWhat questions do you have about this, or would you like to see another example?"
+}
+
+=== 2. Second turn with the same ID A
+POST /api/tutor/chat
+Expected: Recalls JavaScript from DB history; same conversation document (title/createdAt unchanged), 4 messages.
+Observed: HTTP 200; history 2; DB A: 1 conv/4 msg; mentions JavaScript: yes OK (665 ms)
+{
+  "conversationId": "e4e35a9c-94d3-4bcd-8814-8fd8b45b180d",
+  "response": "You said you prefer JavaScript."
+}
+
+=== 3. Different ID B, first turn
+POST /api/tutor/chat
+Expected: B's model input has no A messages (history 0).
+Observed: HTTP 200; history 0; DB A: 1 conv/4 msg, B: 1 conv/2 msg OK (1009 ms)
+{
+  "conversationId": "1b572b62-b032-42f6-98f9-abfe245d34f6",
+  "response": "Got it! Python is a fantastic language to work with—it's clean, readable, and great for both beginners and experienced programmers. \n\nWhenever you're ready, let me know what you'd like to learn or work on today. We can cover anything from the basics (like variables and loops) to more advanced topics!"
+}
+
+=== 4. B asks which language
+POST /api/tutor/chat
+Expected: Python, not JavaScript: only B's messages in context.
+Observed: HTTP 200; history 2; DB B: 1 conv/4 msg; mentions Python, not JavaScript: yes OK (727 ms)
+{
+  "conversationId": "1b572b62-b032-42f6-98f9-abfe245d34f6",
+  "response": "You said you prefer Python."
+}
+
+=== 5. List conversations
+GET /api/conversations
+Expected: Array of { id, title, updatedAt }; B (latest activity) before A; titles = first prompts.
+Observed: HTTP 200; B listed before A with correct titles: yes OK (13 ms)
+[
+  {
+    "id": "1b572b62-b032-42f6-98f9-abfe245d34f6",
+    "title": "My preferred language is Python.",
+    "updatedAt": "2026-12-19T14:14:29.069Z"
+  },
+  {
+    "id": "e4e35a9c-94d3-4bcd-8814-8fd8b45b180d",
+    "title": "I am learning closures. My preferred language is JavaScript.",
+    "updatedAt": "2026-12-19T14:14:17.274Z"
+  }
+]
+
+=== 6. Read existing conversation A
+GET /api/conversations/e4e35a9c-94d3-4bcd-8814-8fd8b45b180d/messages
+Expected: 4 messages, chronological user/assistant/user/assistant, role+content only.
+Observed: HTTP 200; roles u/a/u/a: yes OK (14 ms)
+{
+  "conversationId": "e4e35a9c-94d3-4bcd-8814-8fd8b45b180d",
+  "messages": [
+    {
+      "role": "user",
+      "content": "I am learning closures. My preferred language is JavaScript."
+    },
+    {
+      "role": "assistant",
+      "content": "Welcome! Closures are one of those \"aha!\" moments in JavaScript that unlock a lot of power. \n\nIn plain language, a **closure** is a function that \"remembers\" the variables outside of it, even after the outer function has finished running. Think of it like a backpack the function carries around with it, filled with any variables it had access to when it was created.\n\nHere is a quick, runnable example in JavaScript:\n\n```javascript\nfunction createCounter() {\n  let count = 0; // This is in the outer function\n\n  return function() {\n    count++; // The inner function remembers 'count'\n    console.log(count);\n  };\n}\n\nconst myCounter = createCounter();\nmyCounter(); // Output: 1\nmyCounter(); // Output: 2\n```\n\nEven though `createCounter` finished running, the inner function keeps access to `count`. That's a closure in action! \n\nWhat questions do you have about this, or would you like to see another example?"
+    },
+    {
+      "role": "user",
+      "content": "Which programming language did I say I prefer? Answer in one short sentence."
+    },
+    {
+      "role": "assistant",
+      "content": "You said you prefer JavaScript."
+    }
+  ]
+}
+
+=== 7. Read unknown conversation
+GET /api/conversations/e4e35a9c-94d3-4bcd-8814-8fd8b45b180d-unknown/messages
+Expected: 404 Conversation not found.
+Observed: HTTP 404 OK (7 ms)
+{
+  "error": "Conversation not found."
+}
+
+=== 8. Read with invalid ID
+GET /api/conversations/bad%20id!/messages
+Expected: 400 invalid ID.
+Observed: HTTP 400 OK (2 ms)
+{
+  "error": "Invalid conversation ID: use 1-100 letters, digits, hyphens or underscores."
+}
+
+=== 9. Provider failure on A (fault injection)
+POST /api/tutor/chat headers={"x-fault-inject":"provider-error"}
+Expected: 502; still 1 conversation / 4 messages for A (no new turn written, updatedAt unchanged).
+Observed: HTTP 502; DB A: 1 conv/4 msg OK (6 ms)
+{
+  "error": "The AI tutor could not answer right now. Please try again."
+}
+
+=== 10. Empty model reply on A (fault injection)
+POST /api/tutor/chat headers={"x-fault-inject":"empty-reply"}
+Expected: 502; nothing written.
+Observed: HTTP 502; DB A: 1 conv/4 msg OK (4 ms)
+{
+  "error": "The AI tutor could not answer right now. Please try again."
+}
+
+=== 11. Missing conversationId
+POST /api/tutor/chat
+Expected: 400, no DB access or model call.
+Observed: HTTP 400 OK (2 ms)
+{
+  "error": "Invalid request.",
+  "details": [
+    "conversationId is required: 1-100 letters, digits, hyphens or underscores."
+  ]
+}
+
+=== 12. Empty prompt
+POST /api/tutor/chat
+Expected: 400; nothing created for C.
+Observed: HTTP 400; DB C: 0 conv/0 msg OK (2 ms)
+{
+  "error": "Invalid request.",
+  "details": [
+    "prompt is required and must be a non-empty string."
+  ]
+}
+
+=== 13. Bonus: create C then delete it
+POST /api/tutor/chat
+Expected: 200; C stored.
+Observed: HTTP 200; history 0; DB C: 1 conv/2 msg OK (1047 ms)
+{
+  "conversationId": "d27de62f-52d6-4aef-aeed-968391534ee0",
+  "response": "Hello! I'd love to help you with that. \n\nThink of a **variable** like a labeled storage box in your computer's memory. You put a piece of data inside the box, give it a name (the label), and whenever you need that data later, you just look for the box by its name. \n\nIn programming, we use variables to save things like a user's score, their name, or whether they are logged in. \n\nHere is a quick example in Python:\n\n```python\n# We create a variable named 'score' and store the number 10 inside it\nscore = 10\n\n# Now we can print the value using the variable's name\nprint(score)  # This will output: 10\n```\n\nNotice that `score` is just our label, `10` is the data inside, and the `=` sign is how we put the data into the box. \n\nDo you have a favorite programming language you'd like to use as we learn together?"
+}
+
+=== 14. DELETE C
+DELETE /api/tutor/conversations/d27de62f-52d6-4aef-aeed-968391534ee0
+Expected: 204; C's documents removed, A and B untouched.
+Observed: HTTP 204; DB C: 0 conv/0 msg, A: 1 conv/4 msg, B: 1 conv/4 msg OK (11 ms)
+null
+
+14/14 cases passed (status, history count and DB counts).
+Saved outputs/suites/main.md and outputs/acceptance-results.md
+===== suite 'restart' (FAULT_INJECTION=false) =====
+
+=== 1. Reuse ID A after restart
+POST /api/tutor/chat
+Expected: Stored history (4 messages) is loaded from MongoDB into the model input; recalls JavaScript and closures.
+Observed: HTTP 200; history 4; DB A: 1 conv/6 msg; mentions JavaScript and closures: yes OK (783 ms)
+{
+  "conversationId": "e4e35a9c-94d3-4bcd-8814-8fd8b45b180d",
+  "response": "You prefer JavaScript, and you are learning about closures."
+}
+
+=== 2. List after restart
+GET /api/conversations
+Expected: A is now the most recently updated conversation.
+Observed: HTTP 200; A first: yes OK (4 ms)
+[
+  {
+    "id": "e4e35a9c-94d3-4bcd-8814-8fd8b45b180d",
+    "title": "I am learning closures. My preferred language is JavaScript.",
+    "updatedAt": "2026-12-19T14:14:32.358Z"
+  },
+  {
+    "id": "1b572b62-b032-42f6-98f9-abfe245d34f6",
+    "title": "My preferred language is Python.",
+    "updatedAt": "2026-12-19T14:14:29.069Z"
+  }
+]
+
+=== 3. Messages of A after restart
+GET /api/conversations/e4e35a9c-94d3-4bcd-8814-8fd8b45b180d/messages
+Expected: 6 messages in order.
+Observed: HTTP 200; 6 messages: yes OK (7 ms)
+{
+  "conversationId": "e4e35a9c-94d3-4bcd-8814-8fd8b45b180d",
+  "messages": [
+    {
+      "role": "user",
+      "content": "I am learning closures. My preferred language is JavaScript."
+    },
+    {
+      "role": "assistant",
+      "content": "Welcome! Closures are one of those \"aha!\" moments in JavaScript that unlock a lot of power. \n\nIn plain language, a **closure** is a function that \"remembers\" the variables outside of it, even after the outer function has finished running. Think of it like a backpack the function carries around with it, filled with any variables it had access to when it was created.\n\nHere is a quick, runnable example in JavaScript:\n\n```javascript\nfunction createCounter() {\n  let count = 0; // This is in the outer function\n\n  return function() {\n    count++; // The inner function remembers 'count'\n    console.log(count);\n  };\n}\n\nconst myCounter = createCounter();\nmyCounter(); // Output: 1\nmyCounter(); // Output: 2\n```\n\nEven though `createCounter` finished running, the inner function keeps access to `count`. That's a closure in action! \n\nWhat questions do you have about this, or would you like to see another example?"
+    },
+    {
+      "role": "user",
+      "content": "Which programming language did I say I prefer? Answer in one short sentence."
+    },
+    {
+      "role": "assistant",
+      "content": "You said you prefer JavaScript."
+    },
+    {
+      "role": "user",
+      "content": "Remind me: which language do I prefer and which topic am I learning?"
+    },
+    {
+      "role": "assistant",
+      "content": "You prefer JavaScript, and you are learning about closures."
+    }
+  ]
+}
+
+3/3 cases passed (status, history count and DB counts).
+Saved outputs/suites/restart.md and outputs/acceptance-results.md
+===== suite 'db-down' =====
+
+=== 1. Health while DB reachable
+GET /health
+Expected: database: connected.
+Observed: HTTP 200; connected: yes OK (4 ms)
+{
+  "status": "ok",
+  "database": "connected"
+}
+
+=== 2. List while DB reachable
+GET /api/conversations
+Expected: 200 (proxy up).
+Observed: HTTP 200 OK (10 ms)
+[
+  {
+    "id": "e4e35a9c-94d3-4bcd-8814-8fd8b45b180d",
+    "title": "I am learning closures. My preferred language is JavaScript.",
+    "updatedAt": "2026-12-19T14:14:32.358Z"
+  },
+  {
+    "id": "1b572b62-b032-42f6-98f9-abfe245d34f6",
+    "title": "My preferred language is Python.",
+    "updatedAt": "2026-12-19T14:14:29.069Z"
+  }
+]
+  (TCP proxy closed: the server can no longer reach MongoDB)
+
+=== 3. [proxy closed] List conversations
+GET /api/conversations
+Expected: Controlled 500 with a generic message.
+Observed: HTTP 500 OK (2006 ms)
+{
+  "error": "The conversation database is unavailable. Please try again later."
+}
+
+=== 4. [proxy closed] Chat on A
+POST /api/tutor/chat
+Expected: 500, no false success; history read fails before the model is called; A unchanged (checked directly in MongoDB).
+Observed: HTTP 500; DB A: 1 conv/6 msg OK (2028 ms)
+{
+  "error": "The conversation database is unavailable. Please try again later."
+}
+
+=== 5. [proxy closed] Messages of A
+GET /api/conversations/e4e35a9c-94d3-4bcd-8814-8fd8b45b180d/messages
+Expected: 500.
+Observed: HTTP 500 OK (2013 ms)
+{
+  "error": "The conversation database is unavailable. Please try again later."
+}
+
+5/5 cases passed (status, history count and DB counts).
+Saved outputs/suites/db-down.md and outputs/acceptance-results.md

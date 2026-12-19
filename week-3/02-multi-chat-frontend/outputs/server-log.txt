@@ -1,0 +1,74 @@
+Coding tutor listening on http://localhost:4302
+Memory: Map (RAM) | model: gemini-3.5-flash-lite | trace previews: true | fault injection: true
+[trace] mode=map conversation=27b9d082-b831-4a20-ad0a-f2153d82826c model input: 2 messages (system + 0 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         36 chars  "My preferred language is JavaScript."  <- current prompt
+[memory] mode=map conversation=27b9d082-b831-4a20-ad0a-f2153d82826c stored user+assistant (history now 2 messages)
+[trace] mode=map conversation=27b9d082-b831-4a20-ad0a-f2153d82826c model input: 4 messages (system + 2 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         36 chars  "My preferred language is JavaScript."
+  [2] assistant   232 chars  "Got it! JavaScript is a fantastic language to learn—you can…"
+  [3] user         60 chars  "Which programming language did I say I prefer? One sentence."  <- current prompt
+[memory] mode=map conversation=27b9d082-b831-4a20-ad0a-f2153d82826c stored user+assistant (history now 4 messages)
+[trace] mode=map conversation=d9cce8e7-6315-40c9-9d6a-c8d116a16d8e model input: 2 messages (system + 0 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         68 chars  "In my other chat I told you my preferred language. Which on…"  <- current prompt
+[memory] mode=map conversation=d9cce8e7-6315-40c9-9d6a-c8d116a16d8e stored user+assistant (history now 2 messages)
+[trace] mode=map conversation=27b9d082-b831-4a20-ad0a-f2153d82826c model input: 6 messages (system + 4 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         36 chars  "My preferred language is JavaScript."
+  [2] assistant   232 chars  "Got it! JavaScript is a fantastic language to learn—you can…"
+  [3] user         60 chars  "Which programming language did I say I prefer? One sentence."
+  [4] assistant    31 chars  "You said you prefer JavaScript."
+  [5] user         53 chars  "Show a tiny closure example in my preferred language."  <- current prompt
+[memory] mode=map conversation=27b9d082-b831-4a20-ad0a-f2153d82826c stored user+assistant (history now 6 messages)
+[trace] mode=map conversation=27b9d082-b831-4a20-ad0a-f2153d82826c model input: 8 messages (system + 6 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         36 chars  "My preferred language is JavaScript."
+  [2] assistant   232 chars  "Got it! JavaScript is a fantastic language to learn—you can…"
+  [3] user         60 chars  "Which programming language did I say I prefer? One sentence."
+  [4] assistant    31 chars  "You said you prefer JavaScript."
+  [5] user         53 chars  "Show a tiny closure example in my preferred language."
+  [6] assistant   535 chars  "A closure happens when a function remembers and has access …"
+  [7] user         15 chars  "This one fails."  <- current prompt
+[memory] mode=map conversation=27b9d082-b831-4a20-ad0a-f2153d82826c provider failure (SimulatedProviderError) -> history unchanged (6 messages)
+[tutor] provider error: SimulatedProviderError: Model call failed
+[memory] mode=map conversation=d9cce8e7-6315-40c9-9d6a-c8d116a16d8e cleared (had history: true)
+[trace] mode=map conversation=d9cce8e7-6315-40c9-9d6a-c8d116a16d8e model input: 2 messages (system + 0 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         30 chars  "Did I ask you anything before?"  <- current prompt
+[memory] mode=map conversation=d9cce8e7-6315-40c9-9d6a-c8d116a16d8e stored user+assistant (history now 2 messages)
+[trace] mode=map conversation=74432836-9679-4b2f-9f49-9b6e6cd2b1e6 model input: 2 messages (system + 0 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         36 chars  "My preferred language is JavaScript."  <- current prompt
+[memory] mode=map conversation=74432836-9679-4b2f-9f49-9b6e6cd2b1e6 stored user+assistant (history now 2 messages)
+[trace] mode=map conversation=74432836-9679-4b2f-9f49-9b6e6cd2b1e6 model input: 4 messages (system + 2 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         36 chars  "My preferred language is JavaScript."
+  [2] assistant   331 chars  "Got it! JavaScript is a fantastic language to learn. Whethe…"
+  [3] user         60 chars  "Which programming language did I say I prefer? One sentence."  <- current prompt
+[memory] mode=map conversation=74432836-9679-4b2f-9f49-9b6e6cd2b1e6 stored user+assistant (history now 4 messages)
+[trace] mode=map conversation=ac8e6b9c-ab6f-4d50-b21d-7a301f780c8c model input: 2 messages (system + 0 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         68 chars  "In my other chat I told you my preferred language. Which on…"  <- current prompt
+[memory] mode=map conversation=ac8e6b9c-ab6f-4d50-b21d-7a301f780c8c stored user+assistant (history now 2 messages)
+[trace] mode=map conversation=74432836-9679-4b2f-9f49-9b6e6cd2b1e6 model input: 6 messages (system + 4 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         36 chars  "My preferred language is JavaScript."
+  [2] assistant   331 chars  "Got it! JavaScript is a fantastic language to learn. Whethe…"
+  [3] user         60 chars  "Which programming language did I say I prefer? One sentence."
+  [4] assistant    47 chars  "You said your preferred language is JavaScript."
+  [5] user         53 chars  "Show a tiny closure example in my preferred language."  <- current prompt
+[memory] mode=map conversation=74432836-9679-4b2f-9f49-9b6e6cd2b1e6 stored user+assistant (history now 6 messages)
+[trace] mode=map conversation=74432836-9679-4b2f-9f49-9b6e6cd2b1e6 model input: 8 messages (system + 6 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         36 chars  "My preferred language is JavaScript."
+  [2] assistant   331 chars  "Got it! JavaScript is a fantastic language to learn. Whethe…"
+  [3] user         60 chars  "Which programming language did I say I prefer? One sentence."
+  [4] assistant    47 chars  "You said your preferred language is JavaScript."
+  [5] user         53 chars  "Show a tiny closure example in my preferred language."
+  [6] assistant   564 chars  "A closure is a function that remembers and can access varia…"
+  [7] user         34 chars  "This request will fail on purpose."  <- current prompt
+[memory] mode=map conversation=74432836-9679-4b2f-9f49-9b6e6cd2b1e6 provider failure (SimulatedProviderError) -> history unchanged (6 messages)
+[tutor] provider error: SimulatedProviderError: Model call failed
+[memory] mode=map conversation=ac8e6b9c-ab6f-4d50-b21d-7a301f780c8c cleared (had history: true)

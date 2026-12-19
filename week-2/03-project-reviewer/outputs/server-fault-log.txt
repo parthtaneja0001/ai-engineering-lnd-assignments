@@ -1,0 +1,5 @@
+MongoDB connected: w2_project_reviewer
+Project reviewer API on http://localhost:4293 (model: nonexistent-model)
+GET /api/health -> 200 (7 ms)
+[provider] Model call failed (RequestError)
+POST /api/submissions/6b268ee90933dc2e8a52dd56/reviews -> 502 (1836 ms)

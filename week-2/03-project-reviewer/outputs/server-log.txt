@@ -1,0 +1,32 @@
+MongoDB connected: w2_project_reviewer
+Project reviewer API on http://localhost:4203 (model: gemini-3.5-flash-lite)
+GET /api/health -> 200 (3 ms)
+POST /api/rubrics -> 201 (8 ms)
+POST /api/rubrics -> 400 (0 ms)
+POST /api/submissions -> 201 (10 ms)
+POST /api/submissions -> 201 (2 ms)
+POST /api/submissions -> 201 (4 ms)
+POST /api/submissions -> 404 (1 ms)
+POST /api/submissions -> 400 (1 ms)
+GET /api/submissions -> 200 (12 ms)
+[review] draft generated submission=6b268ee90933dc2e8a52dd53 model=gemini-3.5-flash-lite chars=2877
+POST /api/submissions/6b268ee90933dc2e8a52dd53/reviews -> 201 (2595 ms)
+[review] draft generated submission=6b268ee90933dc2e8a52dd56 model=gemini-3.5-flash-lite chars=2784
+POST /api/submissions/6b268ee90933dc2e8a52dd56/reviews -> 201 (2168 ms)
+[review] draft generated submission=6b268ee90933dc2e8a52dd59 model=gemini-3.5-flash-lite chars=3315
+POST /api/submissions/6b268ee90933dc2e8a52dd59/reviews -> 201 (2492 ms)
+POST /api/submissions/64b000000000000000000001/reviews -> 404 (35 ms)
+POST /api/rubrics -> 201 (63 ms)
+POST /api/submissions -> 201 (58 ms)
+POST /api/submissions/6b268efd0933dc2e8a52dd6e/reviews -> 404 (1 ms)
+POST /api/submissions/not-an-id/reviews -> 400 (1 ms)
+PATCH /api/reviews/6b268eec0933dc2e8a52dd60/approve -> 400 (1 ms)
+PATCH /api/reviews/64b000000000000000000002/approve -> 404 (1 ms)
+PATCH /api/reviews/6b268eec0933dc2e8a52dd60/approve -> 200 (91 ms)
+PATCH /api/reviews/6b268eec0933dc2e8a52dd60/approve -> 409 (23 ms)
+[review] draft generated submission=6b268ee90933dc2e8a52dd53 model=gemini-3.5-flash-lite chars=3129
+POST /api/submissions/6b268ee90933dc2e8a52dd53/reviews -> 201 (2523 ms)
+PATCH /api/reviews/6b268eff0933dc2e8a52dd7b/approve -> 409 (9 ms)
+GET /api/submissions/6b268ee90933dc2e8a52dd53/reviews -> 200 (7 ms)
+GET /api/submissions -> 200 (11 ms)
+GET /api/submissions -> 200 (9 ms)

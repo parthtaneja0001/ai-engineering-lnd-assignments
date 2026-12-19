@@ -1,0 +1,5 @@
+PASS After refresh the chat is listed again (from GET /api/conversations)
+PASS Selecting it loads the stored transcript (4 messages) and reuses the same ID
+PASS Follow-up after refresh uses the same ID and the server loaded 4 earlier messages
+PASS Delete chat (bonus) removed it from MongoDB: gone after another refresh
+4/4 checks passed.

@@ -1,0 +1,20 @@
+A1 first message: POST /api/tutor/chat -> 200 (history 0)
+A2 second message: POST /api/tutor/chat -> 200 (history 2)
+  PASS A1 and A2 sent the same UUID and got it back
+  PASS A2 used A's history (2 earlier messages) and recalls JavaScript
+  PASS New chat B has a different UUID
+B1 question about A: POST /api/tutor/chat -> 200 (history 0)
+  PASS B1 was sent with B's UUID and the server supplied NO earlier messages
+  PASS B1 reply does not claim JavaScript
+A3 after switching back: POST /api/tutor/chat -> 200 (history 4)
+  PASS Follow-up after switching back uses A's UUID and A's 4 earlier messages
+A4 provider failure (x-fault-inject): POST /api/tutor/chat -> 502
+  PASS Backend 502 returns only an error (no response field)
+Delete chat B (bonus): DELETE /api/tutor/conversations/d9cce8e7-6315-40c9-9d6a-c8d116a16d8e -> 204
+B2 after server delete: POST /api/tutor/chat -> 200 (history 0)
+  PASS DELETE returned 204 and B restarted with empty server history
+Invalid ID: POST /api/tutor/chat -> 400
+Empty prompt: POST /api/tutor/chat -> 400
+  PASS Invalid ID / empty prompt -> 400
+
+All checks passed. Saved outputs/ui-flow-results.md

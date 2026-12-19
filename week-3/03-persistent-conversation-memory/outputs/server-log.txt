@@ -1,0 +1,93 @@
+===== server run for suite 'main' (FAULT_INJECTION=true) 2026-12-19T14:14:08Z =====
+MongoDB connected: mongodb://127.0.0.1:27017/w3_tutor_memory
+Coding tutor listening on http://localhost:4303
+History: MongoDB | model: gemini-3.5-flash-lite | trace previews: true | fault injection: true
+[trace] mode=mongodb conversation=e4e35a9c-94d3-4bcd-8814-8fd8b45b180d model input: 2 messages (system + 0 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         60 chars  "I am learning closures. My preferred language is JavaScript."  <- current prompt
+[db] conversation=e4e35a9c-94d3-4bcd-8814-8fd8b45b180d saved user+assistant (history now 2 messages)
+[trace] mode=mongodb conversation=e4e35a9c-94d3-4bcd-8814-8fd8b45b180d model input: 4 messages (system + 2 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         60 chars  "I am learning closures. My preferred language is JavaScript."
+  [2] assistant   910 chars  "Welcome! Closures are one of those "aha!" moments in JavaSc…"
+  [3] user         76 chars  "Which programming language did I say I prefer? Answer in on…"  <- current prompt
+[db] conversation=e4e35a9c-94d3-4bcd-8814-8fd8b45b180d saved user+assistant (history now 4 messages)
+[trace] mode=mongodb conversation=1b572b62-b032-42f6-98f9-abfe245d34f6 model input: 2 messages (system + 0 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         32 chars  "My preferred language is Python."  <- current prompt
+[db] conversation=1b572b62-b032-42f6-98f9-abfe245d34f6 saved user+assistant (history now 2 messages)
+[trace] mode=mongodb conversation=1b572b62-b032-42f6-98f9-abfe245d34f6 model input: 4 messages (system + 2 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         32 chars  "My preferred language is Python."
+  [2] assistant   301 chars  "Got it! Python is a fantastic language to work with—it's cl…"
+  [3] user         76 chars  "Which programming language did I say I prefer? Answer in on…"  <- current prompt
+[db] conversation=1b572b62-b032-42f6-98f9-abfe245d34f6 saved user+assistant (history now 4 messages)
+[trace] mode=mongodb conversation=e4e35a9c-94d3-4bcd-8814-8fd8b45b180d model input: 6 messages (system + 4 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         60 chars  "I am learning closures. My preferred language is JavaScript."
+  [2] assistant   910 chars  "Welcome! Closures are one of those "aha!" moments in JavaSc…"
+  [3] user         76 chars  "Which programming language did I say I prefer? Answer in on…"
+  [4] assistant    31 chars  "You said you prefer JavaScript."
+  [5] user         32 chars  "This turn fails at the provider."  <- current prompt
+[db] conversation=e4e35a9c-94d3-4bcd-8814-8fd8b45b180d provider failure (SimulatedProviderError) -> nothing written
+[tutor] provider error: SimulatedProviderError: Model call failed
+[trace] mode=mongodb conversation=e4e35a9c-94d3-4bcd-8814-8fd8b45b180d model input: 6 messages (system + 4 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         60 chars  "I am learning closures. My preferred language is JavaScript."
+  [2] assistant   910 chars  "Welcome! Closures are one of those "aha!" moments in JavaSc…"
+  [3] user         76 chars  "Which programming language did I say I prefer? Answer in on…"
+  [4] assistant    31 chars  "You said you prefer JavaScript."
+  [5] user         29 chars  "This turn returns blank text."  <- current prompt
+[db] conversation=e4e35a9c-94d3-4bcd-8814-8fd8b45b180d provider failure (Model returned an empty reply) -> nothing written
+[tutor] provider error: Error: Model returned an empty reply
+[trace] mode=mongodb conversation=d27de62f-52d6-4aef-aeed-968391534ee0 model input: 2 messages (system + 0 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         35 chars  "Temporary chat: what is a variable?"  <- current prompt
+[db] conversation=d27de62f-52d6-4aef-aeed-968391534ee0 saved user+assistant (history now 2 messages)
+[db] conversation=d27de62f-52d6-4aef-aeed-968391534ee0 deleted (had data: true)
+
+===== server run for suite 'restart' (FAULT_INJECTION=false) 2026-12-19T14:14:30Z =====
+MongoDB connected: mongodb://127.0.0.1:27017/w3_tutor_memory
+Coding tutor listening on http://localhost:4303
+History: MongoDB | model: gemini-3.5-flash-lite | trace previews: true | fault injection: false
+[trace] mode=mongodb conversation=e4e35a9c-94d3-4bcd-8814-8fd8b45b180d model input: 6 messages (system + 4 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         60 chars  "I am learning closures. My preferred language is JavaScript."
+  [2] assistant   910 chars  "Welcome! Closures are one of those "aha!" moments in JavaSc…"
+  [3] user         76 chars  "Which programming language did I say I prefer? Answer in on…"
+  [4] assistant    31 chars  "You said you prefer JavaScript."
+  [5] user         68 chars  "Remind me: which language do I prefer and which topic am I …"  <- current prompt
+[db] conversation=e4e35a9c-94d3-4bcd-8814-8fd8b45b180d saved user+assistant (history now 6 messages)
+
+
+===== db-down suite: server started by run-acceptance.js via proxy 127.0.0.1:27399 (2026-12-19T14:14:32.745Z) =====
+MongoDB connected: mongodb://127.0.0.1:27399/w3_tutor_memory
+Coding tutor listening on http://localhost:4303
+History: MongoDB | model: gemini-3.5-flash-lite | trace previews: true | fault injection: false
+[db] MongoDB disconnected
+[conversations] database error: Database operation failed: list conversations (MongoServerSelectionError)
+[tutor] database error: Database operation failed: read history (MongoServerSelectionError)
+[conversations] database error: Database operation failed: find conversation (MongoServerSelectionError)
+===== server run for UI screenshots 2026-12-19T14:16:02Z =====
+MongoDB connected: mongodb://127.0.0.1:27017/w3_tutor_memory
+Coding tutor listening on http://localhost:4303
+History: MongoDB | model: gemini-3.5-flash-lite | trace previews: true | fault injection: false
+[trace] mode=mongodb conversation=82c69911-0348-455e-9c1c-b2c333bfede2 model input: 2 messages (system + 0 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         45 chars  "UI demo: my preferred language is TypeScript."  <- current prompt
+[db] conversation=82c69911-0348-455e-9c1c-b2c333bfede2 saved user+assistant (history now 2 messages)
+[trace] mode=mongodb conversation=82c69911-0348-455e-9c1c-b2c333bfede2 model input: 4 messages (system + 2 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         45 chars  "UI demo: my preferred language is TypeScript."
+  [2] assistant   291 chars  "Got it! TypeScript is a fantastic language to learn. It add…"
+  [3] user         48 chars  "Which language did I say I prefer? One sentence."  <- current prompt
+[db] conversation=82c69911-0348-455e-9c1c-b2c333bfede2 saved user+assistant (history now 4 messages)
+[trace] mode=mongodb conversation=82c69911-0348-455e-9c1c-b2c333bfede2 model input: 6 messages (system + 4 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         45 chars  "UI demo: my preferred language is TypeScript."
+  [2] assistant   291 chars  "Got it! TypeScript is a fantastic language to learn. It add…"
+  [3] user         48 chars  "Which language did I say I prefer? One sentence."
+  [4] assistant    31 chars  "You said you prefer TypeScript."
+  [5] user         41 chars  "Give a one-line example in that language."  <- current prompt
+[db] conversation=82c69911-0348-455e-9c1c-b2c333bfede2 saved user+assistant (history now 6 messages)
+[db] conversation=82c69911-0348-455e-9c1c-b2c333bfede2 deleted (had data: true)

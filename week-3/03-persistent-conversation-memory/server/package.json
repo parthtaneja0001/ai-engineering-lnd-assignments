@@ -1,0 +1,24 @@
+{
+  "name": "w3-03-persistent-tutor-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Week 3 / Assignment 03 - Tutor with MongoDB-backed conversation history",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.js\"",
+    "acceptance": "node scripts/run-acceptance.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.5.1",
+    "@langchain/google": "^0.2.18",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "mongoose": "^8.9.0"
+  }
+}

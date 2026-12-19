@@ -1,0 +1,34 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f6fa; color: #20283b; font: 15px/1.5 system-ui, sans-serif; }
+button, textarea { font: inherit; }
+button { border: 0; border-radius: 8px; padding: 10px 15px; background: #5144ce; color: #fff; cursor: pointer; font-weight: 600; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.danger { background: #fff0f0; color: #ad3030; }
+.layout { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+.sidebar { background: #171d31; color: #fff; padding: 22px 16px; display: flex; flex-direction: column; gap: 16px; }
+.brand { font-size: 22px; font-weight: 800; }
+.brand span { color: #a9a2ff; }
+.chat-list { display: grid; gap: 6px; overflow: auto; }
+.chat-item { text-align: left; background: transparent; color: #c9cfe0; display: grid; gap: 2px; padding: 9px 11px; }
+.chat-item[aria-current="true"] { background: #38335f; color: #fff; box-shadow: inset 3px 0 #a9a2ff; }
+.chat-item small { color: #8f97ad; font-weight: 400; font-size: 11px; }
+.chat-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar footer { margin-top: auto; color: #a9b1c5; font-size: 11px; }
+.chat { padding: 24px 32px; display: flex; flex-direction: column; gap: 12px; max-width: 980px; height: 100vh; }
+.chat-header { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+h1 { font-size: 22px; margin: 0; }
+.chat-id { font-size: 12px; color: #626d82; }
+.messages { flex: 1; overflow: auto; background: #fff; border: 1px solid #e3e6ef; border-radius: 14px; padding: 12px 16px; }
+.bubble { border-radius: 10px; padding: 10px 12px; margin: 10px 0; background: #f2f3fa; }
+.bubble.user { background: #eeecff; }
+.bubble.pending { opacity: .7; }
+.bubble p { margin: 4px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bubble .meta { color: #8a93a8; font-size: 11px; }
+.empty, .status { color: #626d82; }
+.error { background: #fff0f0; color: #a32727; padding: 10px 12px; border-radius: 8px; }
+.composer { display: flex; gap: 10px; align-items: end; }
+.composer textarea { flex: 1; min-height: 70px; padding: 10px; border: 1px solid #d4d9e4; border-radius: 8px; resize: vertical; }
+@media (max-width: 760px) { .layout { display: block; } .chat { height: auto; padding: 16px; } }
+.list-status { color: #a9b1c5; }
+.sidebar .error { font-size: 12px; }
+button.link { background: transparent; color: #5144ce; padding: 0 0 0 10px; text-decoration: underline; }

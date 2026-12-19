@@ -1,0 +1,157 @@
+===== server run for suite 'stateless' (MEMORY_MODE=stateless) 2026-12-19T14:02:44Z =====
+Coding tutor listening on http://localhost:4301
+Memory mode: stateless | model: gemini-3.5-flash-lite | trace previews: true | fault injection: false
+[trace] mode=stateless conversation=chat-a model input: 2 messages (system + 0 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         53 chars  "I am a beginner. My preferred language is JavaScript."  <- current prompt
+[memory] mode=stateless conversation=chat-a nothing stored (no memory in this stage)
+[trace] mode=stateless conversation=chat-a model input: 2 messages (system + 0 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         76 chars  "Which programming language did I say I prefer? Answer in on…"  <- current prompt
+[memory] mode=stateless conversation=chat-a nothing stored (no memory in this stage)
+
+===== server run for suite 'array' (MEMORY_MODE=array) 2026-12-19T14:02:56Z =====
+Coding tutor listening on http://localhost:4301
+Memory mode: array | model: gemini-3.5-flash-lite | trace previews: true | fault injection: false
+[trace] mode=array conversation=chat-a model input: 2 messages (system + 0 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         36 chars  "My preferred language is JavaScript."  <- current prompt
+[memory] mode=array conversation=chat-a stored user+assistant (history now 2 messages)
+[trace] mode=array conversation=chat-b model input: 4 messages (system + 2 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         36 chars  "My preferred language is JavaScript."
+  [2] assistant   348 chars  "Got it! JavaScript is a fantastic language to learn—it's wh…"
+  [3] user         32 chars  "My preferred language is Python."  <- current prompt
+[memory] mode=array conversation=chat-b stored user+assistant (history now 4 messages)
+[trace] mode=array conversation=chat-b model input: 6 messages (system + 4 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         36 chars  "My preferred language is JavaScript."
+  [2] assistant   348 chars  "Got it! JavaScript is a fantastic language to learn—it's wh…"
+  [3] user         32 chars  "My preferred language is Python."
+  [4] assistant   318 chars  "No problem at all! We've switched over to Python. Python is…"
+  [5] user         76 chars  "Which programming language did I say I prefer? Answer in on…"  <- current prompt
+[memory] mode=array conversation=chat-b stored user+assistant (history now 6 messages)
+[trace] mode=array conversation=chat-a model input: 8 messages (system + 6 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         36 chars  "My preferred language is JavaScript."
+  [2] assistant   348 chars  "Got it! JavaScript is a fantastic language to learn—it's wh…"
+  [3] user         32 chars  "My preferred language is Python."
+  [4] assistant   318 chars  "No problem at all! We've switched over to Python. Python is…"
+  [5] user         76 chars  "Which programming language did I say I prefer? Answer in on…"
+  [6] assistant    27 chars  "You said you prefer Python."
+  [7] user         76 chars  "Which programming language did I say I prefer? Answer in on…"  <- current prompt
+[memory] mode=array conversation=chat-a stored user+assistant (history now 8 messages)
+[memory] mode=array conversation=chat-b cleared (had history: true)
+[trace] mode=array conversation=chat-a model input: 2 messages (system + 0 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         76 chars  "Which programming language did I say I prefer? Answer in on…"  <- current prompt
+[memory] mode=array conversation=chat-a stored user+assistant (history now 2 messages)
+
+===== server run for suite 'map' (MEMORY_MODE=map FAULT_INJECTION=true) 2026-12-19T14:03:19Z =====
+Coding tutor listening on http://localhost:4301
+Memory mode: map | model: gemini-3.5-flash-lite | trace previews: true | fault injection: true
+[trace] mode=map conversation=chat-a model input: 2 messages (system + 0 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         71 chars  "I am a beginner learning closures. My preferred language is…"  <- current prompt
+[memory] mode=map conversation=chat-a stored user+assistant (history now 2 messages)
+[trace] mode=map conversation=chat-a model input: 4 messages (system + 2 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         71 chars  "I am a beginner learning closures. My preferred language is…"
+  [2] assistant  1010 chars  "Welcome! It's great to have you here, and JavaScript is a f…"
+  [3] user         76 chars  "Which programming language did I say I prefer? Answer in on…"  <- current prompt
+[memory] mode=map conversation=chat-a stored user+assistant (history now 4 messages)
+[trace] mode=map conversation=chat-b model input: 2 messages (system + 0 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         32 chars  "My preferred language is Python."  <- current prompt
+[memory] mode=map conversation=chat-b stored user+assistant (history now 2 messages)
+[trace] mode=map conversation=chat-b model input: 4 messages (system + 2 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         32 chars  "My preferred language is Python."
+  [2] assistant   312 chars  "Got it! Python is a fantastic language to work with—it's cl…"
+  [3] user         76 chars  "Which programming language did I say I prefer? Answer in on…"  <- current prompt
+[memory] mode=map conversation=chat-b stored user+assistant (history now 4 messages)
+[trace] mode=map conversation=chat-a model input: 6 messages (system + 4 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         71 chars  "I am a beginner learning closures. My preferred language is…"
+  [2] assistant  1010 chars  "Welcome! It's great to have you here, and JavaScript is a f…"
+  [3] user         76 chars  "Which programming language did I say I prefer? Answer in on…"
+  [4] assistant    31 chars  "You said you prefer JavaScript."
+  [5] user         44 chars  "Show me a small closure example (a counter)."  <- current prompt
+[memory] mode=map conversation=chat-a stored user+assistant (history now 6 messages)
+[trace] mode=map conversation=chat-a model input: 8 messages (system + 6 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         71 chars  "I am a beginner learning closures. My preferred language is…"
+  [2] assistant  1010 chars  "Welcome! It's great to have you here, and JavaScript is a f…"
+  [3] user         76 chars  "Which programming language did I say I prefer? Answer in on…"
+  [4] assistant    31 chars  "You said you prefer JavaScript."
+  [5] user         44 chars  "Show me a small closure example (a counter)."
+  [6] assistant   401 chars  "Here is a small closure example using a counter in JavaScri…"
+  [7] user         72 chars  "Simplify the previous example even more and explain it in t…"  <- current prompt
+[memory] mode=map conversation=chat-a stored user+assistant (history now 8 messages)
+[memory] mode=map conversation=chat-a cleared (had history: true)
+[trace] mode=map conversation=chat-a model input: 2 messages (system + 0 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         76 chars  "Which programming language did I say I prefer? Answer in on…"  <- current prompt
+[memory] mode=map conversation=chat-a stored user+assistant (history now 2 messages)
+[trace] mode=map conversation=chat-b model input: 6 messages (system + 4 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         32 chars  "My preferred language is Python."
+  [2] assistant   312 chars  "Got it! Python is a fantastic language to work with—it's cl…"
+  [3] user         76 chars  "Which programming language did I say I prefer? Answer in on…"
+  [4] assistant    55 chars  "You said your preferred programming language is Python."
+  [5] user         39 chars  "Remind me: which language did I choose?"  <- current prompt
+[memory] mode=map conversation=chat-b stored user+assistant (history now 6 messages)
+[trace] mode=map conversation=chat-b model input: 8 messages (system + 6 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         32 chars  "My preferred language is Python."
+  [2] assistant   312 chars  "Got it! Python is a fantastic language to work with—it's cl…"
+  [3] user         76 chars  "Which programming language did I say I prefer? Answer in on…"
+  [4] assistant    55 chars  "You said your preferred programming language is Python."
+  [5] user         39 chars  "Remind me: which language did I choose?"
+  [6] assistant    44 chars  "You chose Python as your preferred language!"
+  [7] user         20 chars  "This turn will fail."  <- current prompt
+[memory] mode=map conversation=chat-b provider failure (SimulatedProviderError) -> history unchanged (6 messages)
+[tutor] provider error: SimulatedProviderError: Model call failed
+[trace] mode=map conversation=chat-b model input: 8 messages (system + 6 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         32 chars  "My preferred language is Python."
+  [2] assistant   312 chars  "Got it! Python is a fantastic language to work with—it's cl…"
+  [3] user         76 chars  "Which programming language did I say I prefer? Answer in on…"
+  [4] assistant    55 chars  "You said your preferred programming language is Python."
+  [5] user         39 chars  "Remind me: which language did I choose?"
+  [6] assistant    44 chars  "You chose Python as your preferred language!"
+  [7] user         29 chars  "This turn returns blank text."  <- current prompt
+[memory] mode=map conversation=chat-b provider failure (Model returned an empty reply) -> history unchanged (6 messages)
+[tutor] provider error: Error: Model returned an empty reply
+[trace] mode=map conversation=chat-b model input: 8 messages (system + 6 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         32 chars  "My preferred language is Python."
+  [2] assistant   312 chars  "Got it! Python is a fantastic language to work with—it's cl…"
+  [3] user         76 chars  "Which programming language did I say I prefer? Answer in on…"
+  [4] assistant    55 chars  "You said your preferred programming language is Python."
+  [5] user         39 chars  "Remind me: which language did I choose?"
+  [6] assistant    44 chars  "You chose Python as your preferred language!"
+  [7] user         38 chars  "Give me a one-line Python hello world."  <- current prompt
+[memory] mode=map conversation=chat-b stored user+assistant (history now 8 messages)
+
+===== server run for suite 'restart' (MEMORY_MODE=map) 2026-12-19T14:03:59Z =====
+Coding tutor listening on http://localhost:4301
+Memory mode: map | model: gemini-3.5-flash-lite | trace previews: true | fault injection: false
+[trace] mode=map conversation=chat-b model input: 2 messages (system + 0 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         76 chars  "Which programming language did I say I prefer? Answer in on…"  <- current prompt
+[memory] mode=map conversation=chat-b stored user+assistant (history now 2 messages)
+[trace] mode=map conversation=chat-a model input: 2 messages (system + 0 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         76 chars  "Which programming language did I say I prefer? Answer in on…"  <- current prompt
+[memory] mode=map conversation=chat-a stored user+assistant (history now 2 messages)
+
+===== server run for suite 'bad-model' (MEMORY_MODE=map GEMINI_MODEL=nonexistent-model) 2026-12-19T14:04:07Z =====
+Coding tutor listening on http://localhost:4301
+Memory mode: map | model: nonexistent-model | trace previews: true | fault injection: false
+[trace] mode=map conversation=chat-x model input: 2 messages (system + 0 history + current)
+  [0] system     1019 chars  "(tutor system prompt)"
+  [1] user         19 chars  "Explain a for loop."  <- current prompt
+[memory] mode=map conversation=chat-x provider failure (RequestError) -> history unchanged (0 messages)
+[tutor] provider error: RequestError: Model call failed
+

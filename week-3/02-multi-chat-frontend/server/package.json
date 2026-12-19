@@ -1,0 +1,23 @@
+{
+  "name": "w3-02-multi-chat-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Week 3 / Assignment 02 - Map-backed tutor API for the multi-chat React UI",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node --test \"test/**/*.test.js\"",
+    "ui-flow": "node scripts/ui-flow-check.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.5.1",
+    "@langchain/google": "^0.2.18",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0"
+  }
+}

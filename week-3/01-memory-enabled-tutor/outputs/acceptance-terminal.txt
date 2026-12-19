@@ -1,0 +1,289 @@
+===== suite 'stateless' (MEMORY_MODE=stateless) =====
+
+=== 1. A: state a preference
+POST /api/tutor/chat
+Expected: 200. Model sees only [system, current].
+Observed: HTTP 200, history 0 (expected HTTP 200, history 0) OK in 1098 ms
+{
+  "conversationId": "chat-a",
+  "response": "Welcome! It's great to meet you. JavaScript is a fantastic language to start with because you can run it right in your web browser, and it's used to build everything from simple interactive buttons to full websites and apps.\n\nSince you're just getting started, do you have a specific topic you'd like to dive into first—like variables, loops, or functions? Or would you prefer a quick, fun example to see how JavaScript works? Let me know!"
+}
+
+=== 2. A: follow-up asks for the preference
+POST /api/tutor/chat
+Expected: 200 but the tutor cannot know the language: model input is still [system, current] (history 0).
+Observed: HTTP 200, history 0, content check (does not claim JavaScript): yes (expected HTTP 200, history 0) OK in 824 ms
+{
+  "conversationId": "chat-a",
+  "response": "I do not have that information in this conversation yet, as you haven't mentioned a preferred language."
+}
+
+2/2 cases matched the expected status (and history count where checked).
+Saved outputs/suites/stateless.md and outputs/acceptance-results.md
+===== suite 'array' (MEMORY_MODE=array) =====
+
+=== 1. A: preference JavaScript
+POST /api/tutor/chat
+Expected: 200, array now holds A's turn.
+Observed: HTTP 200, history 0 (expected HTTP 200, history 0) OK in 981 ms
+{
+  "conversationId": "chat-a",
+  "response": "Got it! JavaScript is a fantastic language to learn—it's what makes websites interactive, and it's used everywhere from the browser to the server. \n\nWhenever you're ready, let me know what you'd like to learn or practice today. We can start with the basics like variables, jump into functions, or tackle any specific coding puzzle you have in mind!"
+}
+
+=== 2. B (new ID): preference Python
+POST /api/tutor/chat
+Expected: History 2: chat B's FIRST request already carries chat A's messages (leak).
+Observed: HTTP 200, history 2 (expected HTTP 200, history 2) OK in 887 ms
+{
+  "conversationId": "chat-b",
+  "response": "No problem at all! We've switched over to Python. \n\nPython is a wonderful language for beginners because it reads a lot like plain English, making it super clean and easy to understand. \n\nWhat would you like to explore in Python today? We can look at variables, loops, functions, or anything else you're curious about!"
+}
+
+=== 3. B: which language?
+POST /api/tutor/chat
+Expected: History 4: model sees both A's JavaScript and B's Python turns; IDs are ignored.
+Observed: HTTP 200, history 4 (expected HTTP 200, history 4) OK in 623 ms
+{
+  "conversationId": "chat-b",
+  "response": "You said you prefer Python."
+}
+
+=== 4. A: which language?
+POST /api/tutor/chat
+Expected: History 6: A sees B's Python messages too; answer may be mixed up.
+Observed: HTTP 200, history 6 (expected HTTP 200, history 6) OK in 734 ms
+{
+  "conversationId": "chat-a",
+  "response": "Earlier you said you preferred JavaScript, and then you updated your preference to Python."
+}
+
+=== 5. DELETE chat-b
+DELETE /api/tutor/conversations/chat-b
+Expected: 204, but the array cannot clear one chat: EVERYTHING is wiped.
+Observed: HTTP 204 (expected HTTP 204) OK in 9 ms
+null
+
+=== 6. A after clearing B
+POST /api/tutor/chat
+Expected: History 0: clearing B also destroyed A's history.
+Observed: HTTP 200, history 0 (expected HTTP 200, history 0) OK in 484 ms
+{
+  "conversationId": "chat-a",
+  "response": "I do not have that information in this conversation yet, as you haven't mentioned a preferred language."
+}
+
+6/6 cases matched the expected status (and history count where checked).
+Saved outputs/suites/array.md and outputs/acceptance-results.md
+===== suite 'map' (MEMORY_MODE=map FAULT_INJECTION=true) =====
+
+=== 1. Chat A: preference JavaScript
+POST /api/tutor/chat
+Expected: 200, A has no previous history.
+Observed: HTTP 200, history 0 (expected HTTP 200, history 0) OK in 1480 ms
+{
+  "conversationId": "chat-a",
+  "response": "Welcome! It's great to have you here, and JavaScript is a fantastic language for learning about closures. \n\nThink of a **closure** as a function that \"remembers\" the variables around it, even after the outer function has finished running. \n\nNormally, when a function finishes, its local variables disappear. But a closure keeps those variables alive in a little private bubble.\n\nHere is a classic example:\n\n```javascript\nfunction createCounter() {\n  let count = 0; // This is our private variable\n\n  return function() {\n    count++; // The inner function remembers 'count'\n    console.log(count);\n  };\n}\n\nconst myCounter = createCounter();\n\nmyCounter(); // Logs: 1\nmyCounter(); // Logs: 2\n```\n\nIn this code, `createCounter` finishes running almost instantly, but the inner function still has access to `count`. Every time we call `myCounter()`, it remembers the previous value and adds 1 to it. \n\nHow does that feel? Would you like to try a practice exercise, or do you have any questions about how this works?"
+}
+
+=== 2. Chat A: which language?
+POST /api/tutor/chat
+Expected: Recalls JavaScript (model saw A's 2 earlier messages).
+Observed: HTTP 200, history 2, content check (mentions JavaScript): yes (expected HTTP 200, history 2) OK in 597 ms
+{
+  "conversationId": "chat-a",
+  "response": "You said you prefer JavaScript."
+}
+
+=== 3. Chat B: preference Python
+POST /api/tutor/chat
+Expected: 200, B starts empty (no A messages).
+Observed: HTTP 200, history 0 (expected HTTP 200, history 0) OK in 959 ms
+{
+  "conversationId": "chat-b",
+  "response": "Got it! Python is a fantastic language to work with—it's clean, easy to read, and very beginner-friendly. \n\nWhenever you're ready, what would you like to learn or work on today? We can cover anything from the basics (like variables and loops) to more advanced topics (like functions and lists). Just let me know!"
+}
+
+=== 4. Chat B: which language?
+POST /api/tutor/chat
+Expected: Recalls Python, not A's JavaScript.
+Observed: HTTP 200, history 2, content check (mentions Python and not JavaScript): yes (expected HTTP 200, history 2) OK in 703 ms
+{
+  "conversationId": "chat-b",
+  "response": "You said your preferred programming language is Python."
+}
+
+=== 5. Chat A: closure example
+POST /api/tutor/chat
+Expected: 200, example in JavaScript.
+Observed: HTTP 200, history 4 (expected HTTP 200, history 4) OK in 1282 ms
+{
+  "conversationId": "chat-a",
+  "response": "Here is a small closure example using a counter in JavaScript:\n\n```javascript\nfunction makeCounter() {\n  let count = 0;\n  return function() {\n    count++;\n    return count;\n  };\n}\n\nconst counter = makeCounter();\nconsole.log(counter()); // 1\nconsole.log(counter()); // 2\n```\n\nThe inner function forms a closure to remember and update the `count` variable, even after `makeCounter` has finished running."
+}
+
+=== 6. Chat A: simplify the previous example
+POST /api/tutor/chat
+Expected: Uses the previous assistant message (the counter example) - history 6 includes it.
+Observed: HTTP 200, history 6, content check (mentions a counter/function): yes (expected HTTP 200, history 6) OK in 835 ms
+{
+  "conversationId": "chat-a",
+  "response": "```javascript\nconst add = (x) => (y) => x + y;\nconst addFive = add(5);\nconsole.log(addFive(3)); // 8\n```\n\nThe outer function `add` saves the number `5` in its memory, and the inner function adds `3` to it. Even though `add` is finished running, the inner function still remembers that `5` was passed in."
+}
+
+=== 7. Clear chat A
+DELETE /api/tutor/conversations/chat-a
+Expected: 204 No Content.
+Observed: HTTP 204 (expected HTTP 204) OK in 11 ms
+null
+
+=== 8. Chat A after clear
+POST /api/tutor/chat
+Expected: Empty previous history (history 0); the tutor no longer knows the preference.
+Observed: HTTP 200, history 0, content check (does not claim JavaScript): yes (expected HTTP 200, history 0) OK in 679 ms
+{
+  "conversationId": "chat-a",
+  "response": "I do not have that information in this conversation yet, as you haven't mentioned a preferred language."
+}
+
+=== 9. Chat B after clearing A
+POST /api/tutor/chat
+Expected: B history unaffected (history 4); still Python.
+Observed: HTTP 200, history 4, content check (mentions Python): yes (expected HTTP 200, history 4) OK in 766 ms
+{
+  "conversationId": "chat-b",
+  "response": "You chose Python as your preferred language!"
+}
+
+=== 10. Model failure on chat B (fault injection)
+POST /api/tutor/chat headers={"x-fault-inject":"provider-error"}
+Expected: 502 generic error; the failed turn is not stored.
+Observed: HTTP 502 (expected HTTP 502) OK in 11 ms
+{
+  "error": "The AI tutor could not answer right now. Please try again."
+}
+
+=== 11. Empty model reply on chat B (fault injection)
+POST /api/tutor/chat headers={"x-fault-inject":"empty-reply"}
+Expected: 502; blank replies are rejected and not stored.
+Observed: HTTP 502 (expected HTTP 502) OK in 6 ms
+{
+  "error": "The AI tutor could not answer right now. Please try again."
+}
+
+=== 12. Chat B after failures
+POST /api/tutor/chat
+Expected: History still 6 (3 successful turns): failed turns left history unchanged.
+Observed: HTTP 200, history 6 (expected HTTP 200, history 6) OK in 507 ms
+{
+  "conversationId": "chat-b",
+  "response": "Here is a one-line Python \"Hello, World!\":\n\n```python\nprint(\"Hello, World!\")\n```"
+}
+
+=== 13. Missing conversationId
+POST /api/tutor/chat
+Expected: 400 validation error, no model call.
+Observed: HTTP 400 (expected HTTP 400) OK in 2 ms
+{
+  "error": "Invalid request.",
+  "details": [
+    "conversationId is required: 1-100 letters, digits, hyphens or underscores."
+  ]
+}
+
+=== 14. Empty prompt
+POST /api/tutor/chat
+Expected: 400 validation error, no model call.
+Observed: HTTP 400 (expected HTTP 400) OK in 3 ms
+{
+  "error": "Invalid request.",
+  "details": [
+    "prompt is required and must be a non-empty string."
+  ]
+}
+
+=== 15. Invalid conversationId characters
+POST /api/tutor/chat
+Expected: 400 (only letters, digits, - and _).
+Observed: HTTP 400 (expected HTTP 400) OK in 3 ms
+{
+  "error": "Invalid request.",
+  "details": [
+    "conversationId is required: 1-100 letters, digits, hyphens or underscores."
+  ]
+}
+
+=== 16. Prompt too long (4001 chars)
+POST /api/tutor/chat
+Expected: 400 (max 4000 characters).
+Observed: HTTP 400 (expected HTTP 400) OK in 3 ms
+{
+  "error": "Invalid request.",
+  "details": [
+    "prompt must be at most 4000 characters."
+  ]
+}
+
+=== 17. Malformed JSON
+POST /api/tutor/chat
+Expected: 400 invalid JSON.
+Observed: HTTP 400 (expected HTTP 400) OK in 6 ms
+{
+  "error": "Request body must be valid JSON."
+}
+
+=== 18. DELETE invalid ID
+DELETE /api/tutor/conversations/bad%20id!
+Expected: 400 invalid conversation ID.
+Observed: HTTP 400 (expected HTTP 400) OK in 2 ms
+{
+  "error": "Invalid conversation ID: use 1-100 letters, digits, hyphens or underscores."
+}
+
+18/18 cases matched the expected status (and history count where checked).
+Saved outputs/suites/map.md and outputs/acceptance-results.md
+===== suite 'restart' (MEMORY_MODE=map) =====
+
+=== 1. Chat B after restart
+POST /api/tutor/chat
+Expected: History 0: the Map was lost with the process; the tutor no longer knows Python.
+Observed: HTTP 200, history 0 (expected HTTP 200, history 0) OK in 776 ms
+{
+  "conversationId": "chat-b",
+  "response": "I do not have that information in this conversation since you haven't mentioned a preferred language yet!"
+}
+
+=== 2. Chat A after restart
+POST /api/tutor/chat
+Expected: History 0 for A as well.
+Observed: HTTP 200, history 0 (expected HTTP 200, history 0) OK in 1020 ms
+{
+  "conversationId": "chat-a",
+  "response": "You have not mentioned a preferred programming language yet in our conversation!"
+}
+
+2/2 cases matched the expected status (and history count where checked).
+Saved outputs/suites/restart.md and outputs/acceptance-results.md
+===== suite 'bad-model' (MEMORY_MODE=map GEMINI_MODEL=nonexistent-model) =====
+
+=== 1. Chat with an invalid model name
+POST /api/tutor/chat
+Expected: 502 generic message; provider details are only in the server log.
+Observed: HTTP 502 (expected HTTP 502) OK in 444 ms
+{
+  "error": "The AI tutor could not answer right now. Please try again."
+}
+
+=== 2. Health shows nothing stored
+GET /health
+Expected: conversations 0, messages 0: the failed turn was not stored.
+Observed: HTTP 200, content check (messages === 0): yes (expected HTTP 200) OK in 7 ms
+{
+  "status": "ok",
+  "memoryMode": "map",
+  "conversations": 0,
+  "messages": 0
+}
+
+2/2 cases matched the expected status (and history count where checked).
+Saved outputs/suites/bad-model.md and outputs/acceptance-results.md

@@ -1,0 +1,26 @@
+### Server run 1: normal start (npm start), real Gemini model
+MongoDB connected: w2_studypilot
+API listening on 4201 (model: gemini-3.5-flash-lite)
+[planner] invoking model for goal 6b26905b433fddd21220a9b8 (5 days, 7.5 h, attempt 1)
+[planner] invoking model for goal 6b26905b433fddd21220a9b8 (5 days, 7.5 h, attempt 1)
+[planner] invoking model for goal 6b26905b433fddd21220a9ba (1 days, 2 h, attempt 1)
+[planner] invoking model for goal 6b26905b433fddd21220a9b8 (5 days, 7.5 h, attempt 1)
+[planner] invoking model for goal 6b26905b433fddd21220a9b8 (5 days, 10 h, attempt 1)
+[planner] invoking model for goal 6b26905b433fddd21220a9ba (1 days, 2 h, attempt 1)
+
+### Server run 2: PLANNER_FAULT=empty npm start
+[fault] PLANNER_FAULT=empty: planner model returns empty text
+MongoDB connected: w2_studypilot
+API listening on 4201 (model: gemini-3.5-flash-lite)
+[planner] invoking model for goal 6b2690846803005f7c3dcce8 (5 days, 7.5 h, attempt 1)
+[preview] model failure: Model returned an empty plan
+[planner] invoking model for goal 6b2690846803005f7c3dcce8 (5 days, 7.5 h, attempt 1)
+[generate] model failure: Model returned an empty plan
+
+### Server run 3: GEMINI_MODEL=nonexistent-model npm start
+MongoDB connected: w2_studypilot
+API listening on 4201 (model: nonexistent-model)
+[planner] invoking model for goal 6b26908a5a4849e70d2ac9ac (5 days, 7.5 h, attempt 1)
+[preview] model failure: Model call failed (RequestError)
+[planner] invoking model for goal 6b26908a5a4849e70d2ac9ac (5 days, 7.5 h, attempt 1)
+[generate] model failure: Model call failed (RequestError)

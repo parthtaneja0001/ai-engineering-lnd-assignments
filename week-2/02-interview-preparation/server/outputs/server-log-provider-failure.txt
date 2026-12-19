@@ -1,0 +1,6 @@
+MongoDB connected: w2_interview_prep
+Interview Preparation API listening on http://localhost:4292 (model: nonexistent-model-for-acceptance)
+[llm] invoke interviewer (attempt 1)
+[llm] interviewer provider call failed: RequestError
+[llm] invoke evaluator:conceptual (attempt 1)
+[llm] evaluator:conceptual provider call failed: RequestError

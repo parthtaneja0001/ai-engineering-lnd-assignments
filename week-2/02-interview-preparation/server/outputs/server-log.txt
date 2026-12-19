@@ -1,0 +1,10 @@
+MongoDB connected: w2_interview_prep
+Interview Preparation API listening on http://localhost:4202 (model: gemini-3.5-flash-lite)
+[llm] invoke interviewer (attempt 1)
+[llm] invoke interviewer (attempt 1)
+[llm] invoke interviewer (attempt 1)
+[llm] invoke evaluator:conceptual (attempt 1)
+[llm] invoke evaluator:conceptual (attempt 1)
+[llm] invoke evaluator:conceptual (attempt 1)
+[llm] invoke evaluator:conceptual (attempt 1)
+[llm] invoke evaluator:coding (attempt 1)

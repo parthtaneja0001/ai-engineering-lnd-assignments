@@ -1,0 +1,11 @@
+PASS Empty input shows a validation message and sends nothing
+PASS New chat B has a new ID and a blank transcript
+PASS While loading: Send, New chat and the other chat are disabled
+PASS Forced click on chat A during loading did not switch chats
+PASS Switching back to A restores A's 4-message transcript
+PASS 502: error visible, no new assistant bubble, question returned to the input
+PASS Delete chat (bonus) removed B locally and called DELETE for B's ID
+PASS Refresh: local chat list is gone (one fresh empty chat with a new ID)
+PASS Every request from chat A carried the same UUID
+PASS Chat B's request got no earlier messages from the server (history 0)
+10/10 checks passed. Saved screenshots/ and outputs/ui-network-log.md
